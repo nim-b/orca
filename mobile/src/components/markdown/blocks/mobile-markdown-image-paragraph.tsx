@@ -1,8 +1,7 @@
 import type { Image, PhrasingContent } from 'mdast'
 import { Fragment, type ReactNode } from 'react'
 import { View } from 'react-native'
-import { MarkdownText } from '../mobile-markdown-text'
-import { renderInline } from '../parsing/mobile-markdown-inline'
+import { renderMobileMarkdownProse } from './mobile-markdown-prose'
 import type { MarkdownBlockContext, ParagraphText } from './mobile-markdown-blocks'
 
 function isBlankInline(node: PhrasingContent): boolean {
@@ -27,11 +26,7 @@ export function renderImageParagraph(
   let run: PhrasingContent[] = []
   const flushRun = (): void => {
     if (!run.every(isBlankInline)) {
-      parts.push(
-        <MarkdownText key={parts.length} selectable={text.selectable} style={text.style}>
-          {renderInline(trimRunEdges(run), ctx)}
-        </MarkdownText>
-      )
+      parts.push(renderMobileMarkdownProse(trimRunEdges(run), parts.length, ctx, text))
     }
     run = []
   }

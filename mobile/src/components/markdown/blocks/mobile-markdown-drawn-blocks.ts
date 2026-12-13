@@ -36,6 +36,7 @@ function sameContext(a: MarkdownBlockContext, b: MarkdownBlockContext): boolean 
   return (
     a.growing === b.growing &&
     a.chatMath === b.chatMath &&
+    a.chatBidi === b.chatBidi &&
     a.textScale === b.textScale &&
     a.lineSpacing === b.lineSpacing &&
     a.fontFamily === b.fontFamily &&

@@ -49,6 +49,7 @@ export function MobileFileMarkdownPreview({
     >
       {truncated ? <MobileFilePreviewTruncatedNote byteLength={byteLength} /> : null}
       <MobileMarkdown
+        chatBidi
         content={content}
         textScale={MOBILE_MARKDOWN_DOCUMENT_SCALE}
         onOpenFile={onOpenFile}

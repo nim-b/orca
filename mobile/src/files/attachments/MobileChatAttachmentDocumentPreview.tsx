@@ -267,6 +267,7 @@ export function MobileChatAttachmentDocumentPreview({
           </Text>
         ) : null}
         <MobileMarkdown
+          chatBidi
           content={state.content}
           textScale={MOBILE_MARKDOWN_DOCUMENT_SCALE}
           onOpenFile={openFile}

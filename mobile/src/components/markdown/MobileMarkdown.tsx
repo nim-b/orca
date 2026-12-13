@@ -2,6 +2,7 @@ import { INLINE_TEXT_SELECTION } from '../../platform/text-selection/inline-text
 import { memo, useContext, useMemo, type ReactNode } from 'react'
 import { Text as NativeText, View } from 'react-native'
 import {
+  markdownProseTextStyle,
   markdownTonesSheet,
   scaledMarkdownText,
   stylesSheet,
@@ -55,6 +56,8 @@ type Props = {
   /** Chat's math delimiters, `\(…\)` and `\[…\]` as well as `$`, as desktop chat reads them.
    *  GitHub text (PRs, Tasks, files) leaves them off, so `\[Bug\]` stays a bracket. */
   chatMath?: boolean
+  /** Align natural prose and isolate technical text in chat and rendered documents. */
+  chatBidi?: boolean
   /** The surface under the text: `userMessage` inside your own message's bubble. */
   tone?: MarkdownToneName
   /** The content is a Slack message's drawn form: its mention links draw as mentions. */
@@ -99,6 +102,7 @@ function MobileMarkdownContent({
   growing = false,
   streaming = false,
   chatMath = false,
+  chatBidi = false,
   tone: toneName = 'default',
   slackMentions = false
 }: Props) {
@@ -131,7 +135,10 @@ function MobileMarkdownContent({
   )
   if (!text) {
     return fallback ? (
-      <MarkdownText selectable={rangeSelectable} style={styles.paragraph}>
+      <MarkdownText
+        selectable={rangeSelectable}
+        style={[styles.paragraph, markdownProseTextStyle(chatBidi, fallback)]}
+      >
         {fallback}
       </MarkdownText>
     ) : null
@@ -141,6 +148,7 @@ function MobileMarkdownContent({
   const ctx: MarkdownBlockContext = {
     growing,
     chatMath,
+    chatBidi,
     onOpenFile,
     onOpenItem: links?.openItem ?? undefined,
     onOpenLink,
