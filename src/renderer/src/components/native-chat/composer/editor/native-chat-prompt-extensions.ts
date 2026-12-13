@@ -6,6 +6,7 @@ import { nativeChatPromptPills } from './native-chat-prompt-document'
 import { NativeChatSideChat } from './native-chat-side-chat-node'
 import { NativeChatUnkernedRunDecorations } from './native-chat-unkerned-run-decorations'
 import { NativeChatHardBreakParagraphs } from './native-chat-hard-break-paragraphs'
+import { NativeChatPromptDirection } from './native-chat-prompt-direction'
 import { NativeChatComposerMarkdown } from './markdown/native-chat-composer-markdown'
 import { NativeChatComposerUndoGroups } from './markdown/native-chat-composer-undo-groups'
 
@@ -42,6 +43,7 @@ export function nativeChatPromptExtensions(): Extensions {
     }),
     NativeChatUnkernedRunDecorations,
     NativeChatHardBreakParagraphs,
+    NativeChatPromptDirection,
     NativeChatComposerMarkdown,
     NativeChatComposerUndoGroups
   ]

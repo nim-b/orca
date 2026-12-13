@@ -128,6 +128,7 @@ export function NativeChatBotMentionPill({
   return (
     <NodeViewWrapper
       as="span"
+      dir="ltr"
       className="inline"
       contentEditable={false}
       data-native-chat-bot-mention={id}

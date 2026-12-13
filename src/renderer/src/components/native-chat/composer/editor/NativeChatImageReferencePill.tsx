@@ -19,7 +19,7 @@ export function NativeChatImageReferencePill({ node, selected }: NodeViewProps):
   const attachmentId = String(node.attrs.attachmentId)
   const index = useContext(ImageRowContext).indexOf(attachmentId)
   return (
-    <NodeViewWrapper as="span" className="inline" contentEditable={false}>
+    <NodeViewWrapper as="span" dir="ltr" className="inline" contentEditable={false}>
       <NativeChatPromptPill
         icon={index === -1 ? ImageOff : ImageIcon}
         label={

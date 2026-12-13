@@ -22,6 +22,7 @@ function AgentReferencePill({ node, selected }: NodeViewProps): React.JSX.Elemen
   return (
     <NodeViewWrapper
       as="span"
+      dir="ltr"
       className="inline"
       contentEditable={false}
       data-native-chat-agent-reference={node.attrs.address}
