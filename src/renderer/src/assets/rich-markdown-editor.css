@@ -633,7 +633,12 @@
 
 .rich-markdown-editor ul,
 .rich-markdown-editor ol {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
+}
+
+/* Each line of a mixed paragraph reads and aligns in its own direction. */
+.rich-markdown-editor .rich-markdown-own-line-direction {
+  unicode-bidi: plaintext;
 }
 
 .rich-markdown-editor ul {
@@ -654,14 +659,14 @@
 }
 
 .rich-markdown-editor ul[data-type='taskList'] {
-  padding-left: 0;
+  padding-inline-start: 0;
   list-style: none;
 }
 
 /* Why: nested task lists inside a task item need left padding so they indent
    under the parent checkbox, matching how nested bullet/ordered lists look. */
 .rich-markdown-editor ul[data-type='taskList'] ul[data-type='taskList'] {
-  padding-left: 0.75em;
+  padding-inline-start: 0.75em;
 }
 
 .rich-markdown-editor ul[data-type='taskList'] > li {
@@ -829,8 +834,9 @@
 
 .rich-markdown-editor blockquote {
   padding: 0.5em 1em;
-  border-left: 3px solid var(--border);
-  border-radius: 0 6px 6px 0;
+  border-inline-start: 3px solid var(--border);
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
   color: var(--muted-foreground);
   background: color-mix(in srgb, var(--foreground) 2%, transparent);
 }
@@ -847,7 +853,7 @@
 .rich-markdown-editor td {
   padding: 8px 14px;
   border: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   overflow-wrap: break-word;
 }
@@ -980,6 +986,16 @@
 
 .rich-markdown-editor .rich-markdown-table-control-active {
   background: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+}
+
+/* Code, commands and math read left-to-right inside right-to-left prose. */
+.rich-markdown-editor :is(code, .rich-markdown-code-block-wrapper, .tiptap-mathematics-render) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.rich-markdown-editor .rich-markdown-code-block-wrapper {
+  text-align: left;
 }
 
 .rich-markdown-editor code {
