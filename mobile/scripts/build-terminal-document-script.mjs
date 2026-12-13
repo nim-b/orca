@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import esbuild from 'esbuild'
 
@@ -30,6 +30,7 @@ export function terminalDocumentBuildOptions(extra = {}) {
   return {
     absWorkingDir: mobileRoot,
     entryPoints: [ENTRY],
+    nodePaths: [path.join(mobileRoot, 'node_modules')],
     bundle: true,
     format: 'iife',
     minify: false,
@@ -49,7 +50,14 @@ export async function terminalDocumentBundle() {
   if (!output) {
     throw new Error('[build-terminal-document-script] esbuild emitted no document bundle')
   }
-  return { script: output.text.trimEnd(), inputs: Object.keys(result.metafile.inputs) }
+  const notice = await readFile(
+    path.join(mobileRoot, '..', 'resources', 'licenses', 'bidi-js', 'LICENSE-MIT'),
+    'utf8'
+  )
+  return {
+    script: `/*!\n${notice}\n*/\n${output.text.trimEnd()}`,
+    inputs: Object.keys(result.metafile.inputs)
+  }
 }
 
 export async function buildTerminalDocumentScript() {

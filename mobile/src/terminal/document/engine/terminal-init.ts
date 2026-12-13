@@ -34,6 +34,7 @@ import { applyTerminalTheme } from './terminal-theme'
 import { attachWebglAddon, cancelWebglContextRecovery } from './webgl-recovery'
 import { afterWritesDrained, enqueueWrite, pumpWrites, resetWriteQueue } from './write-queue'
 import { activateOrcaTerminalUnicodeProvider } from '../../../../../src/shared/terminal/appearance/terminal-unicode-provider'
+import { installExperimentalTerminalBidi } from '../../../../../src/shared/terminal/bidi/terminal-bidi-addon'
 
 function openTerminal(scope: TerminalDocumentScope, cols: number, rows: number) {
   const term = scope.createTerminal({
@@ -57,6 +58,7 @@ function openTerminal(scope: TerminalDocumentScope, cols: number, rows: number) 
   attachOsc52ClipboardBridge(scope, term)
   attachProgramStatusQueryReplies(scope, term)
   term.open(scope.surface!)
+  installExperimentalTerminalBidi(term)
   attachWebglAddon(scope, true)
   try {
     const unicodeAddon = scope.createUnicode11Addon()
