@@ -131,6 +131,7 @@ export const BotItemActivityCard = forwardRef<HTMLDivElement, CardProps>(
                   ) : (
                     <div className="flex min-w-0 items-center gap-1.5">
                       <b
+                        dir="auto"
                         title={name}
                         className="min-w-0 truncate text-[13px] leading-5 font-medium text-foreground"
                       >

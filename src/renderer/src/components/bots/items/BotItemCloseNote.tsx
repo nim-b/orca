@@ -12,7 +12,7 @@ export function BotItemCloseNote({ item }: { item: BotItem }): React.JSX.Element
       {item.status === 'canceled'
         ? t('bots.items.view.canceledNote', 'Canceled:')
         : t('bots.items.view.doneNote', 'Done:')}{' '}
-      <span className="text-foreground">{item.closeNote}</span>
+      <bdi className="text-foreground">{item.closeNote}</bdi>
     </p>
   )
 }

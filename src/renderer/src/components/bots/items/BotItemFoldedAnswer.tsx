@@ -83,7 +83,7 @@ export function BotItemFoldedLine({
             skipped ? 'text-muted-foreground' : 'text-foreground'
           )}
         >
-          <span className="text-muted-foreground">{label}:</span> {words}
+          <bdi className="text-muted-foreground">{label}:</bdi> <bdi>{words}</bdi>
         </span>
         {onOpen ? (
           <button

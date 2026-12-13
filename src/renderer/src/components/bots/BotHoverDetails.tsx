@@ -111,12 +111,15 @@ export function BotHoverDetails({
             />
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="min-w-0 truncate text-[13px] leading-4 font-semibold text-foreground">
+                <div
+                  dir="auto"
+                  className="min-w-0 truncate text-[13px] leading-4 font-semibold text-foreground"
+                >
                   {bot.name}
                 </div>
               </TooltipTrigger>
               <TooltipContent side="top" className="max-w-72 whitespace-pre-line">
-                {description ? `${bot.name}\n${description}` : bot.name}
+                <span dir="auto">{description ? `${bot.name}\n${description}` : bot.name}</span>
               </TooltipContent>
             </Tooltip>
             {windowKey ? <WindowMarkerBadge windowKey={windowKey} variant="icon" /> : null}
