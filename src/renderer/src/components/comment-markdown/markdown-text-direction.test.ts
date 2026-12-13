@@ -10,6 +10,7 @@ import {
   RTL_LETTER_PATTERN
 } from '../../../../shared/text/first-strong-text-direction'
 import {
+  detectChatProseDirection,
   detectMarkdownTextDirection,
   MarkdownList,
   MarkdownListItem,
@@ -50,6 +51,12 @@ describe('markdown-text-direction', () => {
     expect(detectMarkdownTextDirection('12345 — 67890')).toBeUndefined()
   })
 
+  it('uses prose order for ties and isolates a path with no surrounding prose', () => {
+    expect(detectMarkdownTextDirection('سلام Orca')).toBe('rtl')
+    expect(detectMarkdownTextDirection('Orca سلام')).toBe('ltr')
+    expect(detectChatProseDirection('/گزارش/امروز.md')).toBe('ltr')
+  })
+
   it('never classifies Arabic combining marks or other non-letters as RTL letters', () => {
     expect(firstStrongTextDirection('\u08F0Hello')).toBe('ltr')
     expect(detectMarkdownTextDirection('\u08D3\u08F0\u08FF')).toBeUndefined()
@@ -75,6 +82,25 @@ describe('markdown-text-direction', () => {
       txt('مرحبا')
     ])
     expect(markdownNodeDirection(manyEmptySpans)).toBeUndefined()
+  })
+
+  it('keeps Persian-first chat prose RTL and promotes a Latin product lead-in only for Persian prose', () => {
+    const direction = (node: Element) => markdownNodeDirection(node, { chatProse: true })
+    expect(direction(el('p', [el('code', [txt('src/app.ts')]), txt(' سلام Orca API (42).')]))).toBe(
+      'rtl'
+    )
+    const report = el('p', [
+      el('strong', [txt('Orca BiDi ۱٫۴٫۲۹۲')]),
+      txt(
+        ' آمادهٔ نصب است. در آزمون هر دو رندرر WebGL و DOM، متن فارسی تا لبهٔ راست ترمینال رسید، حتی در پاسخ‌های OMP با پیشوند انگلیسی. انتخاب و کپی متن، مکان‌نما و شکستن خطوط بعد از تغییر اندازه هم درست کار کردند. '
+      ),
+      el('a', [txt('گزارش آزمون و تصاویر')], { href: 'https://example.invalid/report' })
+    ])
+    expect(direction(report)).toBe('rtl')
+    expect(direction({ ...report, properties: { dir: 'ltr' } })).toBe('ltr')
+    expect(direction(el('p', [txt('The installer says “آمادهٔ نصب است” before it starts.')]))).toBe(
+      'ltr'
+    )
   })
 
   it('ignores code, pre, math, and optionally nested lists when resolving HAST element direction', () => {

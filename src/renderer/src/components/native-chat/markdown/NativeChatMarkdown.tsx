@@ -14,10 +14,10 @@ import CommentMarkdown, {
 } from '@/components/comment-markdown/CommentMarkdown'
 import type { CommentMarkdownLinkClickHandler } from '@/components/comment-markdown/comment-markdown-element-renderers'
 import { createDocumentCommentMarkdownComponents } from '@/components/comment-markdown/comment-markdown-element-renderers'
+import { MarkdownChatParagraph } from '@/components/comment-markdown/markdown-chat-paragraph'
 import {
   MarkdownList,
-  MarkdownListItem,
-  markdownNodeDirection
+  MarkdownListItem
 } from '@/components/comment-markdown/markdown-text-direction'
 import { cn } from '@/lib/class-names'
 import { withoutPendingNativeChatVisualDirectiveTail } from '../../../../../shared/native-chat/visuals/native-chat-visual-directive'
@@ -149,14 +149,21 @@ function containsImage(children: ReactNode): boolean {
   )
 }
 
+const NATIVE_CHAT_PARAGRAPH_CLASS = 'my-2.5 text-start first:mt-0 last:mb-0'
+
 // The chat's own text blocks: list items take the paragraphs' line height (the shared comment
 // renderer gives them leading-relaxed), 10px between blocks and 3px between items at 13px.
 const NATIVE_CHAT_TEXT_BLOCK_COMPONENTS: CommentMarkdownExtension['components'] = {
-  p: ({ node, children }) => (
-    <p dir={markdownNodeDirection(node)} className="my-2.5 first:mt-0 last:mb-0">
-      {children}
-    </p>
-  ),
+  p: ({ dir, node, children }) =>
+    dir === 'auto' ? (
+      <p dir={dir} className={NATIVE_CHAT_PARAGRAPH_CLASS}>
+        {children}
+      </p>
+    ) : (
+      <MarkdownChatParagraph node={node} className={NATIVE_CHAT_PARAGRAPH_CLASS}>
+        {children}
+      </MarkdownChatParagraph>
+    ),
   ul: ({ node, children }) => (
     <MarkdownList tag="ul" node={node} className="my-2.5 ms-5 list-disc space-y-0.75">
       {children}
@@ -173,7 +180,7 @@ const NATIVE_CHAT_TEXT_BLOCK_COMPONENTS: CommentMarkdownExtension['components'] 
     </MarkdownList>
   ),
   li: ({ node, children, value }) => (
-    <MarkdownListItem node={node} value={value} className="[&>input]:pointer-events-none">
+    <MarkdownListItem node={node} value={value} chatProse className="[&>input]:pointer-events-none">
       {children}
     </MarkdownListItem>
   )
