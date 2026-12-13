@@ -17,7 +17,7 @@ export function repositionOverlay(scope: TerminalDocumentScope) {
   }
   const r = selRange(scope)!
   const sPx = cellToViewportPx(scope, r.start.col, r.start.row)
-  const ePx = cellToViewportPx(scope, r.end.col + 1, r.end.row)
+  const ePx = cellToViewportPx(scope, r.end.col, r.end.row, 'end')
   const cellH = getCellHeight(scope) * getTotalScale(scope)
   const viewport = scope.viewportRect()
   // Match native handles: anchor start at the first cell’s top and end at the last cell’s bottom.

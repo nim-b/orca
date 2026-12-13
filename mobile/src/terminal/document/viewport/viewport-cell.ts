@@ -1,5 +1,6 @@
 import { getCellHeight, getCellWidth, getTotalScale } from './cell-metrics'
 import type { TerminalDocumentScope } from '../document-scope'
+import { terminalBidiGeometry } from '../../../../../src/shared/terminal/bidi/terminal-bidi-addon'
 
 // Subtract the host origin before grid mapping; embedded terminals sit below headers while native windows start at zero.
 export function viewportPoint(scope: TerminalDocumentScope, clientX: number, clientY: number) {
@@ -38,5 +39,6 @@ export function viewportToCell(scope: TerminalDocumentScope, clientX: number, cl
     viewportRow = scope.term.rows - 1
   }
   const viewportY = scope.term.buffer.active.viewportY
-  return { col: col, row: viewportRow + viewportY }
+  const row = viewportRow + viewportY
+  return { col: terminalBidiGeometry(scope.term)?.visualToLogical(row, sx / cellW) ?? col, row }
 }

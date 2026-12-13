@@ -1,14 +1,23 @@
 import { getCellHeight, getCellWidth, getTotalScale } from './cell-metrics'
 import type { TerminalDocumentScope } from '../document-scope'
+import { terminalBidiGeometry } from '../../../../../src/shared/terminal/bidi/terminal-bidi-addon'
 
-export function cellToViewportPx(scope: TerminalDocumentScope, col: number, absRow: number) {
+export function cellToViewportPx(
+  scope: TerminalDocumentScope,
+  col: number,
+  absRow: number,
+  edge: 'start' | 'end' = 'start'
+) {
   if (!scope.term) {
     return { x: 0, y: 0 }
   }
   const cellW = getCellWidth(scope)
   const cellH = getCellHeight(scope)
   const viewportRow = absRow - scope.term.buffer.active.viewportY
-  const sx = col * cellW
+  const visual =
+    terminalBidiGeometry(scope.term)?.logicalToVisual(absRow, col, edge) ??
+    col + (edge === 'end' ? 1 : 0)
+  const sx = visual * cellW
   const sy = viewportRow * cellH
   const total = getTotalScale(scope)
   return { x: sx * total + scope.panX, y: sy * total + scope.panY }
