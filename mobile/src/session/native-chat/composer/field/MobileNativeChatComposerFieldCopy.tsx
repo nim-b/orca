@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Platform, StyleSheet, Text, TextInput, View, type TextProps } from 'react-native'
 import { composerInputStylesSheet } from '../../../../components/composer-input/composer-input-styles'
 import {
   mobileNativeChatComposerSkillStylesSheet,
   type MobileNativeChatComposerFieldProps
 } from './mobile-native-chat-composer-field-skill'
 import { useThemedStyles } from '../../../../theme/themed-styles'
+import { mobileNativeChatComposerParagraphStyle } from './mobile-native-chat-composer-styles'
 
 function withoutHeightCap<T extends { maxHeight?: unknown }>({ maxHeight: _cap, ...style }: T) {
   return style
@@ -21,6 +22,30 @@ function TokenText({ text, skillToken }: { text: string; skillToken: string | nu
       <Text style={skillStyles.token}>{skillToken}</Text>
       {text.slice(skillToken.length)}
     </>
+  )
+}
+
+function CopyText({
+  children,
+  onLayout,
+  style
+}: Pick<TextProps, 'children' | 'onLayout' | 'style'>) {
+  // Fabric Text chooses physical alignment on Android. Match the editable field's paragraph layout.
+  return Platform.OS === 'android' ? (
+    <TextInput
+      multiline
+      editable={false}
+      focusable={false}
+      underlineColorAndroid="transparent"
+      onLayout={onLayout}
+      style={style}
+    >
+      {children}
+    </TextInput>
+  ) : (
+    <Text onLayout={onLayout} style={style}>
+      {children}
+    </Text>
   )
 }
 
@@ -43,27 +68,37 @@ export function MobileNativeChatComposerFieldCopy({
   const copyStyle = withoutHeightCap(StyleSheet.flatten(composerInputStyles.messageText) ?? {})
   // While dictating, the line holding the newest word sits at the field's bottom, whatever the draft holds after it.
   const shift = dictationPreview ? Math.min(0, fieldHeight - heardEnd) : -scrollTop
+  const heard = dictationPreview ? (
+    <>
+      <TokenText text={dictationPreview.before} skillToken={skillToken} />
+      <Text style={skillStyles.dictationPreview}>{dictationPreview.text}</Text>
+    </>
+  ) : null
   return (
     <View pointerEvents="none" aria-hidden style={StyleSheet.absoluteFill}>
-      <Text style={[copyStyle, { transform: [{ translateY: shift }] }]}>
+      <CopyText
+        style={[
+          copyStyle,
+          mobileNativeChatComposerParagraphStyle,
+          { transform: [{ translateY: shift }] }
+        ]}
+      >
         {dictationPreview ? (
           <>
-            <TokenText text={dictationPreview.before} skillToken={skillToken} />
-            <Text style={skillStyles.dictationPreview}>{dictationPreview.text}</Text>
+            {heard}
             {dictationPreview.after}
           </>
         ) : (
           <TokenText text={value} skillToken={skillToken} />
         )}
-      </Text>
+      </CopyText>
       {dictationPreview ? (
-        <Text
-          style={[copyStyle, styles.measure]}
+        <CopyText
+          style={[copyStyle, mobileNativeChatComposerParagraphStyle, styles.measure]}
           onLayout={(event) => setHeardEnd(event.nativeEvent.layout.height)}
         >
-          {dictationPreview.before}
-          {dictationPreview.text}
-        </Text>
+          {heard}
+        </CopyText>
       ) : null}
     </View>
   )
