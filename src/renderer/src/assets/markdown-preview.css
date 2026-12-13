@@ -172,6 +172,8 @@
 
 .markdown-annotation-block,
 .markdown-annotation-list-block {
+  /* Keep the review rail on the right inside RTL lists and quotes. */
+  direction: ltr;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--md-rail-width);
@@ -502,6 +504,16 @@
   color: var(--muted-foreground);
 }
 
+/* Code, commands and math read left-to-right inside right-to-left prose. */
+.markdown-body :is(code, pre, .katex, .mermaid-block) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.markdown-body pre {
+  text-align: left;
+}
+
 .markdown-body code {
   padding: 0.2em 0.4em;
   border-radius: 5px;
@@ -589,7 +601,7 @@
 .markdown-body ul,
 .markdown-body ol {
   margin: 0.75em 0;
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
 }
 
 /* Restore native markdown list markers removed by the navigation reset; scope to preview. */
@@ -624,7 +636,7 @@
   appearance: none;
   width: 16px;
   height: 16px;
-  margin-right: 0.5em;
+  margin-inline-end: 0.5em;
   border: 1.5px solid color-mix(in srgb, var(--foreground) 55%, transparent);
   border-radius: 4px;
   background: transparent;
@@ -656,8 +668,9 @@
 .markdown-body blockquote {
   margin: 0.75em 0;
   padding: 0.5em 1em;
-  border-left: 3px solid var(--border);
-  border-radius: 0 6px 6px 0;
+  border-inline-start: 3px solid var(--border);
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
 }
 
 .markdown-dark .markdown-body blockquote {
@@ -674,8 +687,8 @@
 .markdown-body [data-callout] {
   margin: 0.75em 0;
   padding: 0.25em 1em;
-  border-left-width: 3px;
-  border-left-style: solid;
+  border-inline-start-width: 3px;
+  border-inline-start-style: solid;
 }
 
 .markdown-body table {
@@ -689,7 +702,7 @@
 .markdown-body td {
   padding: 8px 14px;
   border: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
 }
 
 /* Why: --border is ~7% white in dark mode, so table grid lines are nearly invisible;
