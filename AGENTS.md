@@ -51,3 +51,7 @@ Every change must consider these areas:
 ## Git / GitHub
 
 If changing code around `git`, `gh`, source-control, or review behavior read [`docs/agents-md-refs/git-workflow.md`](./docs/agents-md-refs/git-workflow.md).
+
+## Bidirectional text
+
+- Keep terminal output and selections in logical order. Keep synchronized output frozen during selection redraws. Paint every text fragment at its owning cell's column, including split and wide glyphs. Check wide-cell edits, scrollback trimming and writes while detached. Load fallback fonts before measuring glyphs in drag tests. Keep desktop and mobile xterm patches in sync. See [BiDi invariants](docs/reference/experimental-terminal-bidi.md).

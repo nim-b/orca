@@ -321,6 +321,8 @@ Pair with your desktop app to monitor and steer your agents from your phone.
 
 ## Developing
 
+See [bidirectional text](docs/reference/experimental-terminal-bidi.md) for mixed-language chat, Markdown, terminal rendering and the terminal opt-out. Run `pnpm test terminal-bidi-layout terminal-hidden-dom-renderer --maxWorkers=2` to check wrapped prose, cell mappings, scrollback and renderer recovery.
+
 Want to contribute or run locally? See our [CONTRIBUTING.md](.github/CONTRIBUTING.md) guide.
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
