@@ -48,6 +48,7 @@ import { RichMarkdownListItem } from '../lists/rich-markdown-list-item'
 import { RichMarkdownOrderedList } from '../lists/rich-markdown-ordered-list'
 import { RichMarkdownParagraph } from './rich-markdown-paragraph'
 import { RichMarkdownHeading } from './rich-markdown-heading'
+import { RichMarkdownTextDirection } from './rich-markdown-text-direction'
 import { RichMarkdownCodeBlockLowlight } from '../code-blocks/rich-markdown-lowlight'
 import { RichMarkdownTaskList } from '../lists/rich-markdown-task-list'
 import { documentResourceAccess } from '@/lib/files/access/local-file-access'
@@ -98,6 +99,7 @@ export function createRichMarkdownExtensions({
     RichMarkdownParagraph,
     RichMarkdownHeading,
     RichMarkdownTrailingParagraph,
+    RichMarkdownTextDirection,
     RichMarkdownCode,
     RichMarkdownCodeBlockLowlight.extend({
       addNodeView() {
@@ -295,9 +297,7 @@ export function createRichMarkdownExtensions({
     DragSelectionGuard,
     createRichMarkdownExtension(codec, htmlSuperscriptLinks).configure({
       marked: codec.marked,
-      markedOptions: {
-        gfm: true
-      }
+      markedOptions: { gfm: true }
     }),
     createRichMarkdownAnnotationHighlightExtension()
   ]

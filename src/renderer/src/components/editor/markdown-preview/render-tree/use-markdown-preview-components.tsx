@@ -38,6 +38,12 @@ import {
 } from '../../../../../../shared/markdown/markdown-carousel'
 import { getMarkdownPreviewTreeText } from './markdown-preview-tree-content'
 import { MarkdownGitHubCallout } from '@/components/comment-markdown/markdown-github-callout'
+import { MarkdownChatParagraph } from '@/components/comment-markdown/markdown-chat-paragraph'
+import {
+  markdownNodeDirection,
+  useMarkdownListItemContent
+} from '@/components/comment-markdown/markdown-text-direction'
+import { MARKDOWN_PREVIEW_DIRECTION_COMPONENTS } from './markdown-preview-direction-components'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { readGitHubCalloutKind } from '../../../../../../shared/github/markdown/github-callouts'
 import { useTranslate } from '@/i18n/use-translate'
@@ -62,7 +68,7 @@ function annotatedHeading(
     return wrapAnnotatedBlock(
       Heading,
       node as MarkdownPreviewPositionNode,
-      <Heading {...props} tabIndex={-1}>
+      <Heading {...props} dir={markdownNodeDirection(node, { chatProse: true })} tabIndex={-1}>
         {children}
       </Heading>
     )
@@ -71,7 +77,7 @@ function annotatedHeading(
 
 // Why: review-note state reaches blocks through context; new component types would remount the
 // whole document and reset its scroll position.
-const annotatedBlockComponents = {
+export const annotatedBlockComponents = {
   pre: function MarkdownPreviewPre({ node, children, ...props }) {
     const { wrapAnnotatedBlock } = useMarkdownPreviewAnnotations()
     const { imageContext, onModifierClick } = useContext(MarkdownPreviewImageContext)
@@ -106,19 +112,30 @@ const annotatedBlockComponents = {
     return wrapAnnotatedBlock(
       'p',
       node as MarkdownPreviewPositionNode,
-      <p {...props}>{children}</p>
+      props.dir === 'auto' ? (
+        <p {...props}>{children}</p>
+      ) : (
+        <MarkdownChatParagraph {...props} node={node}>
+          {children}
+        </MarkdownChatParagraph>
+      )
     )
   },
   blockquote: function MarkdownPreviewBlockquote({ node, children, ...props }) {
     const { wrapAnnotatedBlock } = useMarkdownPreviewAnnotations()
     const calloutKind = readGitHubCalloutKind(node?.properties.dataCallout)
+    const dir = markdownNodeDirection(node)
     return wrapAnnotatedBlock(
       'blockquote',
       node as MarkdownPreviewPositionNode,
       calloutKind ? (
-        <MarkdownGitHubCallout kind={calloutKind}>{children}</MarkdownGitHubCallout>
+        <MarkdownGitHubCallout dir={dir} kind={calloutKind}>
+          {children}
+        </MarkdownGitHubCallout>
       ) : (
-        <blockquote {...props}>{children}</blockquote>
+        <blockquote {...props} dir={dir}>
+          {children}
+        </blockquote>
       )
     )
   },
@@ -130,7 +147,14 @@ const annotatedBlockComponents = {
       <table {...props}>{children}</table>
     )
   },
-  li: function MarkdownPreviewListItem({ node, children, ...props }) {
+  ...MARKDOWN_PREVIEW_DIRECTION_COMPONENTS,
+  li: function MarkdownPreviewListItem({ node, children: itemChildren, className, ...rest }) {
+    const {
+      alignClassName,
+      listDir,
+      content: children
+    } = useMarkdownListItemContent(node, itemChildren, true)
+    const props = { ...rest, className: cn(className, alignClassName) }
     const {
       activeAnnotationBlockKey,
       getMarkdownCommentsForRange,
@@ -171,7 +195,9 @@ const annotatedBlockComponents = {
           data-annotation-block-key={blockKey}
           onClick={(event) => handleAnnotatedMarkdownBlockClick(range, event)}
         >
-          <span className="markdown-annotation-list-content">{children}</span>
+          <span className="markdown-annotation-list-content" dir={listDir}>
+            {children}
+          </span>
           {controls}
         </div>
       </li>
