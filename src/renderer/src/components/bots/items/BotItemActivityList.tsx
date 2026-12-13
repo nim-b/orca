@@ -103,8 +103,8 @@ function WorkerStartRow({
       <div className="group/worker-start relative grid min-h-6 grid-cols-[20px_minmax(0,1fr)] items-start gap-x-2 rounded-md px-4 py-1 text-[13px] leading-5 text-muted-foreground hover:bg-foreground/[0.04] @min-[380px]/worker-start:grid-cols-[20px_minmax(0,1fr)_auto]">
         <WorkerStartIcon agent={entry.link.agent} />
         <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">
-          <b className={BOT_ITEM_ACTOR}>{actor}</b> {started}{' '}
-          <b className={BOT_ITEM_ACTOR}>{title}</b>
+          <bdi className={BOT_ITEM_ACTOR}>{actor}</bdi> {started}{' '}
+          <bdi className={BOT_ITEM_ACTOR}>{title}</bdi>
         </span>
         <NativeChatMessageTimestamp
           timestamp={entry.at}
@@ -117,7 +117,7 @@ function WorkerStartRow({
 
 function WorkerFinishBody({ entry }: { entry: WorkerEntry }): React.JSX.Element {
   const t = useTranslate()
-  const title = <b className={BOT_ITEM_ACTOR}>{entry.link.title ?? entry.link.ref}</b>
+  const title = <bdi className={BOT_ITEM_ACTOR}>{entry.link.title ?? entry.link.ref}</bdi>
   const failed = entry.link.state === 'failed' || entry.link.state === 'stopped'
   const reason = botItemWorkerStopReason(entry.link)
   return (
@@ -126,8 +126,17 @@ function WorkerFinishBody({ entry }: { entry: WorkerEntry }): React.JSX.Element 
         ? t('bots.items.activity.workerFailed', 'Worker stopped:')
         : t('bots.items.activity.workerFinished', 'Worker finished:')}{' '}
       {title}
-      {reason ? ` - ${reason}` : null}
-      {entry.link.report ? <span className="block">{entry.link.report.subject}</span> : null}
+      {reason ? (
+        <>
+          {' - '}
+          <bdi>{reason}</bdi>
+        </>
+      ) : null}
+      {entry.link.report ? (
+        <span dir="auto" className="block">
+          {entry.link.report.subject}
+        </span>
+      ) : null}
     </>
   )
 }

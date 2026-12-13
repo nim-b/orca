@@ -36,7 +36,7 @@ export function BotItemChatLink({
       }}
     >
       <ChatIcon className="size-3 shrink-0 text-muted-foreground" />
-      <span className="truncate">{title}</span>
+      <bdi className="truncate">{title}</bdi>
       {chat.sessionId ? <ExternalLink className="size-3 shrink-0 text-muted-foreground" /> : null}
     </button>
   )

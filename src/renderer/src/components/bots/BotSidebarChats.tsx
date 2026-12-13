@@ -386,6 +386,7 @@ function BotSidebarChat({
         >
           <BotChatStatusSlot chat={chat} />
           <span
+            dir="auto"
             className={cn(
               'min-w-0 flex-1 truncate text-foreground',
               (chat.unread || active) && 'font-semibold'
