@@ -12,7 +12,7 @@ import {
   resolveTerminalScrollOnUserInput
 } from '@/lib/pane-manager/pane-terminal-options'
 import { buildLocalConptyTerminalOptions } from '@/lib/pane-manager/terminal-protocol/windows-pty-compatibility'
-import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
+import { buildDesktopTerminalFontFamily } from '@/lib/terminal/appearance/terminal-font-family'
 import { pluginFontFamilyWhenLoaded } from '@/store/plugins/appearance/plugin-fonts'
 import {
   resolveAppearanceMinimumContrastRatio,
@@ -32,7 +32,9 @@ export function buildPreviewAppearanceOptions(
   )
   return {
     fontSize: settings?.terminalFontSize ?? 14,
-    fontFamily: buildFontFamily(pluginFontFamilyWhenLoaded(settings?.terminalFontFamily ?? '')),
+    fontFamily: buildDesktopTerminalFontFamily(
+      pluginFontFamilyWhenLoaded(settings?.terminalFontFamily ?? '')
+    ),
     fontWeight: fontWeights.fontWeight,
     fontWeightBold: fontWeights.fontWeightBold,
     cursorStyle,
