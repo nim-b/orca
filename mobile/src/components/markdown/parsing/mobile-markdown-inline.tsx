@@ -9,8 +9,17 @@ import {
   normalizeFilePath
 } from '../links/markdown-file-path-detection'
 import { routeMarkdownHref } from '../links/markdown-href-routing'
-import type { MarkdownStyles, MarkdownTone } from '../mobile-markdown-styles'
+import {
+  markdownInlineIsolate,
+  type MarkdownStyles,
+  type MarkdownTone
+} from '../mobile-markdown-styles'
 import { MarkdownText } from '../mobile-markdown-text'
+import {
+  isTechnicalMarkdownLink,
+  markdownProseDirection,
+  type MarkdownDirection
+} from './mobile-markdown-direction'
 import { inlineLabel } from './mobile-markdown-plain-text'
 import { MobileMarkdownMath } from '../math/MobileMarkdownMath'
 
@@ -28,6 +37,7 @@ export type MarkdownInlineContext = {
   textScale: number
   /** Chat text: desktop chat's math delimiters and sizes; otherwise GitHub's. */
   chatMath: boolean
+  chatBidi: boolean
 }
 
 type SpanStyle = TextProps['style']
@@ -60,10 +70,12 @@ export function openMarkdownHref(
 function renderTextRun(
   text: string,
   key: string,
-  { onOpenFile, filePathsLinkedInTree, tone, styles }: MarkdownInlineContext,
+  { onOpenFile, filePathsLinkedInTree, tone, styles, chatBidi }: MarkdownInlineContext,
   outer: SpanStyle
 ): ReactNode {
-  if (!onOpenFile || filePathsLinkedInTree) {
+  const openFile = filePathsLinkedInTree ? undefined : onOpenFile
+  const isolate = chatBidi ? markdownInlineIsolate?.ltr : null
+  if (!openFile && !isolate) {
     return text
   }
   const segments = detectFilePathSegments(text)
@@ -74,8 +86,8 @@ function renderTextRun(
     segment.type === 'file' ? (
       <MarkdownText
         key={`${key}:${segmentIndex}`}
-        style={[outer, styles.link, tone.link]}
-        onPress={() => onOpenFile(segment.path)}
+        style={[outer, openFile ? [styles.link, tone.link] : null, isolate]}
+        onPress={openFile ? () => openFile(segment.path) : undefined}
       >
         {segment.value}
       </MarkdownText>
@@ -90,12 +102,18 @@ function renderLink(
   label: string,
   url: string,
   ctx: MarkdownInlineContext,
-  outer: SpanStyle
+  outer: SpanStyle,
+  direction?: MarkdownDirection
 ): ReactNode {
   return (
     <MarkdownText
       key={key}
-      style={[outer, ctx.styles.link, ctx.tone.link]}
+      style={[
+        outer,
+        ctx.styles.link,
+        ctx.tone.link,
+        direction && markdownInlineIsolate?.[direction]
+      ]}
       onPress={() => openMarkdownHref(url, ctx)}
     >
       {label}
@@ -113,7 +131,13 @@ function renderInlineCode(
 ): ReactNode {
   const size =
     ctx.textScale !== 1 ? { fontSize: ctx.styles.inlineCode.fontSize * ctx.textScale } : null
-  const style = [outer, ctx.styles.inlineCode, size, ctx.tone.inlineCode]
+  const style = [
+    outer,
+    ctx.styles.inlineCode,
+    size,
+    ctx.tone.inlineCode,
+    ctx.chatBidi && markdownInlineIsolate?.ltr
+  ]
   return onPress ? (
     <MarkdownText
       key={key}
@@ -176,11 +200,17 @@ function renderPhrasing(
           inert ? undefined : () => openMarkdownHref(node.url, ctx)
         )
       }
-      return inert ? (
-        <Fragment key={key}>{inlineLabel(node)}</Fragment>
-      ) : (
-        renderLink(key, inlineLabel(node), node.url, ctx, outer)
-      )
+      const label = inlineLabel(node)
+      if (inert) {
+        return <Fragment key={key}>{label}</Fragment>
+      }
+      const direction =
+        ctx.chatBidi && markdownInlineIsolate
+          ? isTechnicalMarkdownLink(node, label)
+            ? 'ltr'
+            : markdownProseDirection(label)
+          : undefined
+      return renderLink(key, label, node.url, ctx, outer, direction)
     }
     case 'htmlSpan': {
       const tagStyle =
@@ -198,7 +228,10 @@ function renderPhrasing(
               : null
       const spanStyle = [outer, tagStyle]
       return (
-        <MarkdownText key={key} style={spanStyle}>
+        <MarkdownText
+          key={key}
+          style={[spanStyle, ctx.chatBidi && node.tag === 'kbd' && markdownInlineIsolate?.ltr]}
+        >
           {renderInline(node.children, ctx, spanStyle, `${key}.`)}
         </MarkdownText>
       )

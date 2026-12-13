@@ -6,6 +6,7 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type StyleProp,
   type ViewStyle
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
@@ -74,9 +75,11 @@ function TableEdgeFade({
 /** Framed horizontal table scroll wrapper with edge fades when columns overflow the viewport. */
 export function MobileMarkdownTable({
   styles,
+  style,
   children
 }: {
   styles: MarkdownStyles
+  style?: StyleProp<ViewStyle>
   children: ReactNode
 }): React.JSX.Element {
   const localStyles = useThemedStyles(tableStylesSheet)
@@ -126,7 +129,7 @@ export function MobileMarkdownTable({
   )
 
   return (
-    <View style={localStyles.frame}>
+    <View style={[localStyles.frame, style]}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

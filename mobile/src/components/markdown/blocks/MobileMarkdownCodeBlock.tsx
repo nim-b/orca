@@ -15,7 +15,12 @@ import {
   MobileSourceCopyButton,
   paddedIconButton
 } from '../../code-presentation/MobileSourceCopyButton'
-import { scaledMarkdownText, stylesSheet } from '../mobile-markdown-styles'
+import {
+  markdownLayoutDirection,
+  markdownLtrText,
+  scaledMarkdownText,
+  stylesSheet
+} from '../mobile-markdown-styles'
 import { MarkdownText } from '../mobile-markdown-text'
 import { useThemedStyles } from '../../../theme/themed-styles'
 
@@ -32,6 +37,7 @@ export const MobileMarkdownCodeBlock = memo(function MobileMarkdownCodeBlock({
   language,
   codeText,
   textScale,
+  chatBidi,
   sourceLine,
   streaming = false
 }: {
@@ -40,6 +46,7 @@ export const MobileMarkdownCodeBlock = memo(function MobileMarkdownCodeBlock({
   /** The ramp's code size and leading. */
   codeText: { fontSize: number; lineHeight: number }
   textScale: number
+  chatBidi: boolean
   /** The fence's line in the message; with the chat row it names this block's wrap choice. */
   sourceLine?: number
   /** Defer full lowlight highlighting while an open code fence is actively streaming tokens. */
@@ -63,7 +70,12 @@ export const MobileMarkdownCodeBlock = memo(function MobileMarkdownCodeBlock({
     () => Array.from({ length: countCodeLines(code) }, (_, index) => index + 1).join('\n'),
     [code]
   )
-  const metrics = [styles.codeText, codeText, scaledMarkdownText(codeText, textScale)]
+  const metrics = [
+    styles.codeText,
+    codeText,
+    scaledMarkdownText(codeText, textScale),
+    chatBidi && markdownLtrText
+  ]
   const lines = (
     <MarkdownText
       selectable
@@ -76,7 +88,7 @@ export const MobileMarkdownCodeBlock = memo(function MobileMarkdownCodeBlock({
     ? t('components.markdownBlocks.disableLineWrap', 'Disable line wrap')
     : t('components.markdownBlocks.wrapLines', 'Wrap lines')
   return (
-    <View style={styles.codeBlock}>
+    <View style={[styles.codeBlock, chatBidi && markdownLayoutDirection.ltr]}>
       <View style={styles.codeHeader}>
         <Text numberOfLines={1} style={styles.codeLanguage}>
           {language || t('components.markdownBlocks.codeLabel', 'Code')}
