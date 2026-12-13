@@ -228,6 +228,7 @@ export function WorktreeTitleInlineRename({
     <span
       key={`title:${titleElementKey}`}
       ref={handleRootRef}
+      dir="auto"
       className={cn(
         'block min-w-0 leading-tight focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-worktree-sidebar-ring',
         wrapTitle ? 'break-words whitespace-normal' : 'truncate',
@@ -240,7 +241,7 @@ export function WorktreeTitleInlineRename({
     >
       {/* Why: visible text alone misses the unread state for assistive tech. */}
       {showUnreadEmphasis && (
-        <span className="sr-only">
+        <span dir="auto" className="sr-only">
           {t('auto.components.sidebar.WorktreeTitleInlineRename.2f42ae024f', 'Unread:')}
         </span>
       )}
@@ -260,7 +261,7 @@ export function WorktreeTitleInlineRename({
     <Tooltip>
       <TooltipTrigger asChild>{title}</TooltipTrigger>
       <TooltipContent side="right" sideOffset={8}>
-        {displayName}
+        <bdi>{displayName}</bdi>
       </TooltipContent>
     </Tooltip>
   )

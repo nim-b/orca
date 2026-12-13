@@ -247,14 +247,27 @@ export const singleHostedPage = defineFixture({
   )
 })
 
-function NonAgentTabsFixture(): React.JSX.Element {
+function NonAgentTabsFixture({
+  mixedDirection = false
+}: {
+  mixedDirection?: boolean
+}): React.JSX.Element {
+  const terminalTitles = mixedDirection
+    ? ['حالة IMAP (جاهز)', 'Terminal 2']
+    : ['sh', 'A very long terminal title '.repeat(8)]
+  const browserTitles = mixedDirection
+    ? ['Exchange — إعداد الحساب', 'إعداد مزامنة Exchange والبريد والتقويم وجهات الاتصال']
+    : ['Example', 'A very long browser page title '.repeat(8)]
+  const fileNames = mixedDirection
+    ? ['إعداد IMAP.md', 'README.md']
+    : ['notes.md', `${'a-long-file-name-'.repeat(8)}.md`]
   return (
     <TabWidthFixture
       count={2}
-      titles={['sh', 'A very long terminal title '.repeat(8)]}
+      titles={terminalTitles}
       agentTabs={false}
       tabBarOrder={['tab-0', 'browser-0', 'file-0', 'tab-1', 'browser-1', 'file-1']}
-      browserTabs={['Example', 'A very long browser page title '.repeat(8)].map((title, index) => ({
+      browserTabs={browserTitles.map((title, index) => ({
         id: `browser-${index}`,
         worktreeId: WORKSPACE_ID,
         url: 'https://example.com',
@@ -266,7 +279,7 @@ function NonAgentTabsFixture(): React.JSX.Element {
         loadError: null,
         createdAt: 0
       }))}
-      editorFiles={['notes.md', `${'a-long-file-name-'.repeat(8)}.md`].map((name, index) => ({
+      editorFiles={fileNames.map((name, index) => ({
         id: `file-${index}`,
         worktreeId: WORKSPACE_ID,
         filePath: `/tmp/${name}`,
@@ -280,7 +293,7 @@ function NonAgentTabsFixture(): React.JSX.Element {
           browserPageId: 'hosted-0',
           worktreeId: WORKSPACE_ID,
           url: 'https://example.com',
-          title: 'Hosted page',
+          title: mixedDirection ? 'הגדרות Exchange' : 'Hosted page',
           loading: false,
           browserHostClientId: 'client-0',
           hostDeviceName: 'Phone',
@@ -299,6 +312,11 @@ export const nonAgentTabs = defineFixture({
 export const nonAgentTabsOverflowing = defineFixture({
   width: 420,
   render: () => <NonAgentTabsFixture />
+})
+
+export const mixedDirection = defineFixture({
+  width: 1120,
+  render: () => <NonAgentTabsFixture mixedDirection />
 })
 
 export const constrainedFiles = defineFixture({

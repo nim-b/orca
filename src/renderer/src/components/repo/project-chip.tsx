@@ -27,7 +27,10 @@ export function ProjectChip({
           iconClassName="size-3"
         />
       </span>
-      <span className="min-w-0 truncate text-3xs leading-3.5 text-muted-foreground lowercase">
+      <span
+        dir="auto"
+        className="min-w-0 truncate text-3xs leading-3.5 text-muted-foreground lowercase"
+      >
         {repo.displayName}
       </span>
     </span>

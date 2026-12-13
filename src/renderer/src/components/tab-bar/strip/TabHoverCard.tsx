@@ -89,7 +89,7 @@ export function TabHoverCard({
       >
         <div className="space-y-2 text-left">
           <div className="space-y-1">
-            <div className="break-words font-medium" data-tab-hover-card-title>
+            <div dir="auto" className="break-words font-medium" data-tab-hover-card-title>
               {title}
             </div>
             <TabHoverCardDescription description={description} />

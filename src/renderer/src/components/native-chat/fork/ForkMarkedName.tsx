@@ -30,11 +30,11 @@ export function ForkMarkedName({
           interpolation: { escapeValue: false }
         })}
       </span>
-      <span aria-hidden>
+      <span aria-hidden className={iconMark ? 'inline-flex max-w-full' : undefined}>
         {parts.map((part) => (
           <Fragment key={part.key}>
             {part.kind === 'mark' ? (
-              <span className="font-normal text-muted-foreground">
+              <span className="shrink-0 font-normal text-muted-foreground">
                 {iconMark ? (
                   <GitFork className="size-3.5 align-[-3px] inline-block" />
                 ) : (
@@ -42,7 +42,9 @@ export function ForkMarkedName({
                 )}
               </span>
             ) : part.kind === 'name' ? (
-              <bdi>{name}</bdi>
+              <bdi className={iconMark ? 'min-w-0 truncate' : undefined}>{name}</bdi>
+            ) : iconMark ? (
+              <span className="shrink-0 whitespace-pre">{part.text}</span>
             ) : (
               part.text
             )}

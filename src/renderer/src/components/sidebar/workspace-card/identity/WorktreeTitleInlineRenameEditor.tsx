@@ -156,6 +156,7 @@ export function WorktreeTitleInlineRenameEditor({
         data-worktree-title-inline-rename="editing"
       >
         <span
+          dir="auto"
           className="invisible col-start-1 row-start-1 min-w-0 truncate whitespace-pre"
           aria-hidden="true"
         >
@@ -163,6 +164,7 @@ export function WorktreeTitleInlineRenameEditor({
         </span>
         <Input
           ref={handleInputRef}
+          dir="auto"
           value={value}
           style={{ font: 'inherit' }}
           disabled={saving}
