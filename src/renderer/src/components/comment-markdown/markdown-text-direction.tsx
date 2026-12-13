@@ -2,15 +2,18 @@ import React, { createContext, useContext } from 'react'
 import type { Element, ElementContent, Root } from 'hast'
 import type { Components } from 'react-markdown'
 import {
-  ANY_LETTER_PATTERN,
   DIRECTION_SAMPLE_CHARS,
-  firstStrongTextDirection,
-  RTL_LETTER_PATTERN,
   type TextDirection
 } from '../../../../shared/text/first-strong-text-direction'
 import { orderedListWideNumberIndent } from './markdown-ordered-list-indent'
+import {
+  chatLineTurnDirection,
+  detectChatProseDirection,
+  detectMarkdownTextDirection
+} from '../../../../shared/text/markdown-prose-direction'
+import { markdownChildrenWithBreaks } from './markdown-break-children'
 
-const URL_OR_PATH_PATTERN = /^(?:https?:\/\/|file:\/\/|\/|\.\.?\/|[A-Za-z]:\\)/i
+export { detectChatProseDirection, detectMarkdownTextDirection }
 
 const SKIPPED_DIRECTION_TAGS = new Set(['code', 'pre', 'svg', 'style', 'script'])
 const BLOCK_SEPARATOR_TAGS = new Set([
@@ -31,48 +34,6 @@ const BLOCK_SEPARATOR_TAGS = new Set([
   'ul',
   'ol'
 ])
-
-/** Detect natural paragraph direction from prose words, ignoring URLs/paths when RTL letters appear. */
-export function detectMarkdownTextDirection(text: string): TextDirection | undefined {
-  if (!RTL_LETTER_PATTERN.test(text)) {
-    return ANY_LETTER_PATTERN.test(text) ? 'ltr' : undefined
-  }
-  let rtlTokens = 0
-  let ltrTokens = 0
-  let firstStrong: TextDirection | undefined
-  for (const token of text.split(/\s+/)) {
-    if (!token) {
-      continue
-    }
-    if (!RTL_LETTER_PATTERN.test(token)) {
-      if (
-        !URL_OR_PATH_PATTERN.test(token) &&
-        !token.includes('/') &&
-        !token.includes('\\') &&
-        ANY_LETTER_PATTERN.test(token)
-      ) {
-        ltrTokens += 1
-        firstStrong ??= 'ltr'
-      }
-      continue
-    }
-    const tokenDir = firstStrongTextDirection(token)
-    if (tokenDir === 'rtl') {
-      rtlTokens += 1
-      firstStrong ??= 'rtl'
-    } else if (tokenDir === 'ltr') {
-      ltrTokens += 1
-      firstStrong ??= 'ltr'
-    }
-  }
-  if (rtlTokens > ltrTokens) {
-    return 'rtl'
-  }
-  if (ltrTokens > rtlTokens) {
-    return 'ltr'
-  }
-  return firstStrong
-}
 
 function isMathElement(node: Element): boolean {
   if (node.properties.dataChatMath !== undefined) {
@@ -143,16 +104,26 @@ function collectProseText(
   return budget
 }
 
+/** The element's prose, without code, math and (optionally) nested lists, up to the sample size. */
+export function markdownNodeProseText(node: Element, skipNestedLists = false): string {
+  const parts: string[] = []
+  collectProseText(node, parts, skipNestedLists, DIRECTION_SAMPLE_CHARS)
+  return parts.join('')
+}
+
 export function markdownNodeDirection(
   node?: Element,
-  options?: { skipNestedLists?: boolean }
+  options?: { skipNestedLists?: boolean; chatProse?: boolean }
 ): TextDirection | undefined {
   if (!node) {
     return undefined
   }
-  const parts: string[] = []
-  collectProseText(node, parts, options?.skipNestedLists === true, DIRECTION_SAMPLE_CHARS)
-  return parts.length === 0 ? undefined : detectMarkdownTextDirection(parts.join(''))
+  const explicit = node.properties.dir
+  if (explicit === 'ltr' || explicit === 'rtl') {
+    return explicit
+  }
+  const text = markdownNodeProseText(node, options?.skipNestedLists === true)
+  return options?.chatProse ? detectChatProseDirection(text) : detectMarkdownTextDirection(text)
 }
 
 const MarkdownListDirectionContext = createContext<TextDirection | undefined>(undefined)
@@ -262,38 +233,53 @@ export function rehypeTaskCheckboxGap(): (tree: Root) => void {
 function inlineRuns(
   node: Element,
   children: React.ReactNode,
-  dir: TextDirection | undefined
+  dir: TextDirection | undefined,
+  /** Chat items: the direction a line has unless it reads the other way and becomes its own block. */
+  lineBase?: TextDirection
 ): React.ReactNode {
-  const rendered = Array.isArray(children) ? children : children === undefined ? [] : [children]
-  // Why: the renderer drops only comments and doctypes, so the rest line up with rendered children one to one.
-  const sources = node.children.filter((child) => child.type === 'element' || child.type === 'text')
-  if (sources.length !== rendered.length) {
+  const parts = markdownChildrenWithBreaks(node, children)
+  if (!parts) {
     return children
   }
   const out: React.ReactNode[] = []
   let run: React.ReactNode[] = []
+  let runSources: ElementContent[] = []
   let runs = 0
-  const flush = (): void => {
+  const flush = (lineBreak?: React.ReactNode): boolean => {
+    const text = lineBase ? markdownNodeProseText({ ...node, children: runSources }) : ''
+    const own = lineBase ? chatLineTurnDirection(text, lineBase) : undefined
+    const turns = own !== undefined
     if (run.length > 0) {
       out.push(
-        <span key={`inline-run-${runs++}`} dir={dir}>
+        <span
+          key={`inline-run-${runs++}`}
+          dir={turns ? own : dir}
+          className={turns ? 'block text-start' : undefined}
+        >
           {run}
+          {turns ? lineBreak : null}
         </span>
       )
     }
     run = []
+    runSources = []
+    return turns
   }
-  sources.forEach((source, index) => {
+  for (const { source, rendered } of parts) {
     if (source.type === 'element' && endsInlineRun(source)) {
-      flush()
-      out.push(rendered[index])
+      // Why: a break after a block line would add an empty row, so it ends that line's span.
+      const kept = flush(source.tagName === 'br' ? rendered : undefined)
+      if (!kept || source.tagName !== 'br') {
+        out.push(rendered)
+      }
     } else if (run.length === 0 && isBlank(source)) {
       // Leading whitespace (the checkbox gap, a loose item's newlines) stays in the list's direction.
-      out.push(rendered[index])
+      out.push(rendered)
     } else {
-      run.push(rendered[index])
+      run.push(rendered)
+      runSources.push(source)
     }
-  })
+  }
   flush()
   return out
 }
@@ -301,16 +287,13 @@ function inlineRuns(
 export function MarkdownList({
   tag,
   node,
-  start,
-  className,
-  children
+  children,
+  ...rest
 }: {
   tag: 'ul' | 'ol'
   node?: Element
-  start?: number
-  className: string
   children?: React.ReactNode
-}): React.JSX.Element {
+} & Omit<React.ComponentPropsWithoutRef<'ol'>, 'dir' | 'children'>): React.JSX.Element {
   const dir = markdownNodeDirection(node)
   const content = (
     <MarkdownListDirectionContext.Provider value={dir}>
@@ -320,38 +303,67 @@ export function MarkdownList({
   const wideNumberIndent = tag === 'ol' ? orderedListWideNumberIndent(node) : undefined
   return tag === 'ol' ? (
     <ol
-      start={start}
+      {...rest}
       dir={dir}
-      className={className}
-      style={wideNumberIndent ? { paddingInlineStart: wideNumberIndent } : undefined}
+      style={
+        wideNumberIndent ? { ...rest.style, paddingInlineStart: wideNumberIndent } : rest.style
+      }
     >
       {content}
     </ol>
   ) : (
-    <ul dir={dir} className={className}>
+    <ul {...rest} dir={dir}>
       {content}
     </ul>
   )
+}
+
+/** A list item's children grouped into direction runs, and how its text aligns inside the list.
+ *  The <li> itself keeps the list's direction so its marker, number and checkbox stay on the
+ *  list's edge. */
+export function useMarkdownListItemContent(
+  node: Element | undefined,
+  children: React.ReactNode,
+  chatProse: boolean
+): {
+  alignClassName: string | undefined
+  listDir: TextDirection | undefined
+  content: React.ReactNode
+} {
+  const listDir = useContext(MarkdownListDirectionContext)
+  const itemDir = markdownNodeDirection(node, { skipNestedLists: true, chatProse })
+  const mixedInList = itemDir !== undefined && listDir !== undefined && itemDir !== listDir
+  return {
+    listDir,
+    alignClassName: chatProse ? (mixedInList ? 'text-end' : 'text-start') : undefined,
+    content: node
+      ? inlineRuns(
+          node,
+          children,
+          mixedInList ? itemDir : undefined,
+          chatProse ? (mixedInList ? itemDir : (listDir ?? itemDir)) : undefined
+        )
+      : children
+  }
 }
 
 export function MarkdownListItem({
   node,
   value,
   className,
+  chatProse = false,
   children
 }: {
   node?: Element
   value?: React.ComponentPropsWithoutRef<'li'>['value']
   className: string
+  chatProse?: boolean
   children?: React.ReactNode
 }): React.JSX.Element {
-  const listDir = useContext(MarkdownListDirectionContext)
-  const itemDir = markdownNodeDirection(node, { skipNestedLists: true })
-  // Why: the <li> keeps the list's direction so its marker, number and checkbox stay on the list's edge.
-  const mixedInList = itemDir !== undefined && listDir !== undefined && itemDir !== listDir
+  const { alignClassName, content } = useMarkdownListItemContent(node, children, chatProse)
   return (
-    <li value={value} className={className}>
-      {node ? inlineRuns(node, children, mixedInList ? itemDir : undefined) : children}
+    <li value={value} className={alignClassName ? `${className} ${alignClassName}` : className}>
+      {content}
     </li>
   )
 }
