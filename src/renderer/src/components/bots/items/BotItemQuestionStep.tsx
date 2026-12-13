@@ -47,19 +47,23 @@ export function BotItemAnswerLine({
 }): React.JSX.Element {
   const t = useTranslate()
   const line = 'block w-full text-left text-[13px] leading-[19px] text-muted-foreground'
-  const lead = `${botItemQuestionLine(question)} → `
+  const lead = (
+    <>
+      <bdi>{botItemQuestionLine(question)}</bdi> →{' '}
+    </>
+  )
   const answerClass = 'text-foreground/72 [overflow-wrap:anywhere]'
   return onClick ? (
     <button
       type="button"
       className={cn(
         line,
-        'rounded-sm outline-none hover:[&>span]:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50'
+        'rounded-sm outline-none hover:[&>bdi]:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50'
       )}
       onClick={onClick}
     >
       {lead}
-      <span className={answerClass}>{words}</span>
+      <bdi className={answerClass}>{words}</bdi>
       {' · '}
       {t('bots.items.ask.notSentYet', 'not sent yet')}
     </button>
@@ -69,7 +73,7 @@ export function BotItemAnswerLine({
       {markdown ? (
         <BotItemMarkdown text={words} className={ANSWER_MARKDOWN} />
       ) : (
-        <span className={cn(answerClass, 'whitespace-pre-line')}>{words}</span>
+        <bdi className={cn(answerClass, 'whitespace-pre-line')}>{words}</bdi>
       )}
     </div>
   )
@@ -298,7 +302,7 @@ export function BotItemQuestionStep({
               />
             ) : (
               // Answered by a comment that named no line: the comment shows as itself.
-              <p className="py-1 text-[13px] leading-[19px] text-muted-foreground">
+              <p dir="auto" className="py-1 text-[13px] leading-[19px] text-muted-foreground">
                 {botItemQuestionLine(decision.question)}
               </p>
             )}

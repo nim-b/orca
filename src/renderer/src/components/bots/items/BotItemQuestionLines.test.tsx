@@ -89,6 +89,6 @@ it('keeps a picked quick reply as its chip wrote it, Markdown-like or not', () =
 
 it('keeps the line breaks of plain answer words, as a send on its way shows them', () => {
   const { container } = render(<BotItemAnswerLine question="Why?" words={'First\nSecond'} />)
-  const words = container.querySelector('span.whitespace-pre-line')
+  const words = container.querySelector('.whitespace-pre-line')
   expect(words?.textContent).toBe('First\nSecond')
 })

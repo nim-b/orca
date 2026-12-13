@@ -177,14 +177,19 @@ function BotGroupHoverDetails({
 }): React.JSX.Element {
   return (
     <div className="flex flex-col gap-2">
-      <div className="break-words text-[13px] font-semibold leading-snug text-foreground">
+      <div
+        dir="auto"
+        className="break-words text-[13px] font-semibold leading-snug text-foreground"
+      >
         {group.name}
       </div>
       <div className="flex flex-col gap-1.5">
         {members.map((bot) => (
           <div key={bot.id} className="flex items-center gap-2 text-xs text-foreground">
             <BotAvatar bot={bot} className="size-5 rounded text-2xs" />
-            <span className="min-w-0 truncate">{bot.name}</span>
+            <span dir="auto" className="min-w-0 truncate">
+              {bot.name}
+            </span>
           </div>
         ))}
       </div>

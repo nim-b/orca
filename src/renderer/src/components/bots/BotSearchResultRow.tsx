@@ -194,8 +194,9 @@ export const BotSearchResultRow = memo(function BotSearchResultRow({
         {/* Paused reads in words and a muted color, not opacity, so its marks keep full contrast. */}
         <span className="flex min-w-0 items-center gap-1.5">
           <span
+            dir="auto"
             className={cn(
-              'min-w-0 truncate text-[13px] leading-5',
+              'min-w-0 flex-1 truncate text-[13px] leading-5',
               paused ? 'text-muted-foreground' : 'text-foreground'
             )}
           >
@@ -208,10 +209,10 @@ export const BotSearchResultRow = memo(function BotSearchResultRow({
           ) : null}
         </span>
         {paused || detail ? (
-          <span className="truncate text-xs leading-4 text-muted-foreground">
+          <span dir="auto" className="truncate text-xs leading-4 text-muted-foreground">
             {paused ? t('bots.row.paused', 'Paused') : null}
             {paused && detail ? ' · ' : null}
-            {detail}
+            {paused && detail ? <bdi>{detail}</bdi> : detail}
           </span>
         ) : null}
       </span>

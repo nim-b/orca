@@ -247,9 +247,14 @@ export function BotItemQuickReplyRows({
                 </span>
               ) : null}
               <span className="min-w-0 flex-1">
-                <span className="block break-words text-foreground">{reply.label}</span>
+                <span dir="auto" className="block break-words text-start text-foreground">
+                  {reply.label}
+                </span>
                 {reply.detail ? (
-                  <span className="block break-words text-xs text-muted-foreground">
+                  <span
+                    dir="auto"
+                    className="block break-words text-start text-xs text-muted-foreground"
+                  >
                     {reply.detail}
                   </span>
                 ) : null}

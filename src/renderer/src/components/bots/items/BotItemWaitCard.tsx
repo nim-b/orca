@@ -57,7 +57,10 @@ export function BotItemWaitCard({
           {title}
         </div>
       ) : null}
-      <p className="min-w-0 text-[13px] leading-[19px] text-foreground [overflow-wrap:anywhere]">
+      <p
+        dir="auto"
+        className="min-w-0 text-[13px] leading-[19px] text-foreground [overflow-wrap:anywhere]"
+      >
         {text}
       </p>
     </BotItemActivityCard>

@@ -182,7 +182,9 @@ function WorkerChip({
             <span className="flex size-3.5 shrink-0 items-center justify-center">
               <WorkerStateIcon state={worker.state} />
             </span>
-            <span className="min-w-0 truncate">{worker.title}</span>
+            <span dir="auto" className="min-w-0 truncate">
+              {worker.title}
+            </span>
           </button>
         </HoverCardTrigger>
         {canStop ? (

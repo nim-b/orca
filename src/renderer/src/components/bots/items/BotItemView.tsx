@@ -351,7 +351,7 @@ export function BotItemBody({
                                   {t('bots.items.field.doneMeans', 'Done means')}
                                 </dt>
                                 <dd className="leading-[18px] text-foreground [overflow-wrap:anywhere]">
-                                  {item.doneMeans}
+                                  <bdi className="block">{item.doneMeans}</bdi>
                                 </dd>
                               </>
                             ) : null}

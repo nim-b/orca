@@ -2,6 +2,7 @@
 import { Fragment, useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
+import { detectChatProseDirection } from '@/components/comment-markdown/markdown-text-direction'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
@@ -98,6 +99,7 @@ function BotChatPreview({
       : chat.live === 'idle'
         ? t('bots.chats.noMessages', 'No messages yet')
         : null)
+  const rtlPreview = chat.preview && detectChatProseDirection(chat.preview) === 'rtl'
   // A teammate's Home is titled by their name already.
   const person = hidePerson || chat.homeOf ? null : (chat.person?.name ?? null)
   const parts: { key: string; node: React.ReactNode }[] = [
@@ -107,17 +109,23 @@ function BotChatPreview({
       node: person ? <span className="text-foreground/80">{person}</span> : null
     },
     { key: 'closed', node: closed },
-    { key: 'preview', node: preview }
+    { key: 'preview', node: rtlPreview ? null : preview }
   ].filter((part) => part.node)
-  return (
-    <>
-      {parts.map((part, index) => (
-        <Fragment key={part.key}>
-          {index > 0 ? ' · ' : null}
-          {part.node}
-        </Fragment>
-      ))}
-    </>
+  const labels = parts.map((part, index) => (
+    <Fragment key={part.key}>
+      {index > 0 ? ' · ' : null}
+      {part.node}
+    </Fragment>
+  ))
+  return rtlPreview ? (
+    <span className="flex min-w-0 items-baseline gap-1">
+      {labels.length > 0 ? <span className="truncate">{labels} ·</span> : null}
+      <bdi dir="rtl" className="min-w-0 flex-1 truncate text-start">
+        {preview}
+      </bdi>
+    </span>
+  ) : (
+    <>{labels}</>
   )
 }
 
@@ -313,6 +321,7 @@ export function BotChatTreeGroup({
           <span className="min-w-0 flex-1 pl-1">
             <span className="flex min-w-0 items-center gap-1.5">
               <span
+                dir="auto"
                 className={cn(
                   'min-w-0 truncate text-[13px] font-medium text-foreground',
                   chat.unread && 'font-semibold'

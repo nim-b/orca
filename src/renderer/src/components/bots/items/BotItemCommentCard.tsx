@@ -185,7 +185,9 @@ export function BotItemCommentCard({
           onClick={() => onJump?.(replyTo.eventId)}
         >
           <CornerDownRight className="size-3 shrink-0" />
-          <span className="min-w-0 truncate">{replyTo.text}</span>
+          <span dir="auto" className="min-w-0 truncate">
+            {replyTo.text}
+          </span>
         </button>
       ) : null}
       {folded ? (

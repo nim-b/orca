@@ -15,6 +15,7 @@ import { usePublishedBotNeedsYou } from './bot-needs-you-published'
 import { useStructuredAgentSessionsStarting } from '@/components/native-chat/session/status/structured-agent-session-status-hooks'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { formatUiRelativeTime } from '@/i18n/relative-time-format'
+import { detectChatProseDirection } from '@/components/comment-markdown/markdown-text-direction'
 import { stripInlineMarkdownForToc } from '@/components/editor/markdown/navigation/markdown-toc-text'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -264,6 +265,20 @@ export function BotRowLineText({
       </>
     )
   }
+  if (line?.kind === 'activity' && detectChatProseDirection(line.text) === 'rtl') {
+    return (
+      <span className="flex min-w-0 items-baseline gap-1">
+        {line.place ? (
+          <span className="truncate">
+            <BotRowPlaceLabel place={line.place} /> ·
+          </span>
+        ) : null}
+        <bdi dir="rtl" className="min-w-0 flex-1 truncate text-start">
+          {line.text}
+        </bdi>
+      </span>
+    )
+  }
   if (line?.kind === 'activity' && line.place) {
     return (
       <>
@@ -303,14 +318,16 @@ export function BotHoverLatestLine({
   const text = stripInlineMarkdownForToc(
     lineText(t, line, now).replace(/^\s*(?:[-*+]|\d+\.|#{1,6}|>)\s+/gm, '')
   )
+  const rtl = line.kind === 'activity' && detectChatProseDirection(line.text) === 'rtl'
   return (
     <div
+      dir={rtl ? 'rtl' : undefined}
       className={cn(
-        'line-clamp-3 text-xs leading-snug text-foreground',
+        'line-clamp-3 text-start text-xs leading-snug text-foreground',
         belowShareLine ? 'mt-2' : 'mt-2.5 border-t border-border pt-2'
       )}
     >
-      {age ? <span className="text-muted-foreground">{age} · </span> : null}
+      {age ? <bdi className="text-muted-foreground">{age} · </bdi> : null}
       {text}
     </div>
   )

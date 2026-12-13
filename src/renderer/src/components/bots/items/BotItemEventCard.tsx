@@ -60,15 +60,6 @@ function fieldName(field: string, t: Translate): string {
       : t('bots.items.field.title', 'title')
 }
 
-function Diff({ from, to }: { from: string; to: string }): React.JSX.Element {
-  return (
-    <span className="mt-0.5 flex flex-col gap-px border-l-2 border-border pl-2">
-      {from ? <del className="text-muted-foreground">{from}</del> : null}
-      {to ? <span className="text-foreground">{to}</span> : null}
-    </span>
-  )
-}
-
 /** "changed done means ›": the before and after open on click, in the card's body. */
 function FieldChange({
   by,
@@ -148,11 +139,11 @@ function EventBody({
 }): React.JSX.Element | null {
   const t = useTranslate()
   const botNames = useContext(BotItemBotNamesContext)
-  const by = <b className={BOT_ITEM_ACTOR}>{actorName}</b>
+  const by = <bdi className={BOT_ITEM_ACTOR}>{actorName}</bdi>
   const { data } = event
   switch (event.kind) {
     case 'commented':
-      return <>{str(data.text)}</>
+      return <bdi>{str(data.text)}</bdi>
     case 'edited':
       return (
         <>
@@ -192,7 +183,7 @@ function EventBody({
             <>
               {' '}
               {glyph('mr-1')}
-              <b className={BOT_ITEM_ACTOR}>{statusWord(data.to, t)}</b>
+              <bdi className={BOT_ITEM_ACTOR}>{statusWord(data.to, t)}</bdi>
             </>
           )}
         </>
@@ -299,20 +290,29 @@ function EditDiffs({
   openFields: ReadonlySet<string>
 }): React.JSX.Element[] {
   const t = useTranslate()
-  const diffs =
-    event.kind === 'edited'
-      ? editedFields(event.data).filter(([field]) => openFields.has(field))
-      : []
+  if (event.kind !== 'edited') {
+    return []
+  }
+  const diffs = editedFields(event.data).filter(([field]) => openFields.has(field))
   return diffs.map(([field, change]) => {
     const diff: { from?: unknown; to?: unknown } =
       typeof change === 'object' && change !== null ? change : {}
+    const from = str(diff.from)
+    const to = str(diff.to)
     // Each before and after under its field's name, so several read apart from their headings.
     return (
       <div key={field} className="mt-1 first:mt-0">
         <div className="text-xs text-muted-foreground first-letter:uppercase">
           {fieldName(field, t)}
         </div>
-        <Diff from={str(diff.from)} to={str(diff.to)} />
+        <span className="mt-0.5 flex flex-col gap-px border-l-2 border-border pl-2">
+          {from && (
+            <del dir="auto" className="text-muted-foreground">
+              {from}
+            </del>
+          )}
+          {to && <bdi className="text-foreground">{to}</bdi>}
+        </span>
       </div>
     )
   })
@@ -342,7 +342,8 @@ function OrcaEventRow({
       {/* Any long word (a path, a URL, a linked ref) wraps, so the page never scrolls sideways. */}
       <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         {sentence}
-        {note ? `: ${note}` : null}
+        {note && ': '}
+        {note && <bdi>{note}</bdi>}
         <EditDiffs event={event} openFields={openFields} />
       </div>
       {/* A narrow list puts the time under the line, so dates don't squeeze it. */}
@@ -419,7 +420,7 @@ export function BotItemEventCard({
     <BotItemActivityCard {...card} heading={sentence}>
       {note || opened ? (
         <div className={BOT_ITEM_EVENT_BODY}>
-          {note}
+          {note ? <bdi>{note}</bdi> : null}
           <EditDiffs event={event} openFields={openFields} />
         </div>
       ) : null}

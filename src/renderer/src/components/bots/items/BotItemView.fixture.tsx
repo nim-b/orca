@@ -12,6 +12,8 @@ import {
 import { botRefKey } from '@/lib/bot-hosts'
 import { updateNativeChatComposerDraft } from '../../native-chat/drafts/native-chat-composer-draft-store'
 
+export { mixedDirection } from './bot-item-mixed-direction-fixture'
+
 // A view whose Activity is read in full.
 const readView = {
   eventsRead: true,

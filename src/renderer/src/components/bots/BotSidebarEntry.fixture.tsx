@@ -114,6 +114,17 @@ function normalDay(homeWorkers: BotChatTreeWorker[]): BotChatTreeChat[] {
 /** v3: only the open tabs, each chat's live lines then its last 2 finished; the new threads stay off the list. */
 export const normal = fixtureFor(normalDay(HOME_WORKERS))
 
+export const mixedDirection = fixtureFor([
+  chat('home', 'Home Chat', 'home', {}, { tab: true }),
+  chat(
+    'mail',
+    'التحقق من إعدادات IMAP وExchange قبل نقل البريد إلى الخادم الجديد',
+    'side',
+    {},
+    { tab: true }
+  )
+])
+
 /** Two live chats folded by hand: live counts, then the chevron at the right edge. */
 export const folded = fixtureFor(normalDay(HOME_WORKERS), { home: 'folded', 'side-2': 'folded' })
 

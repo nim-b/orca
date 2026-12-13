@@ -229,7 +229,9 @@ export function BotChatTreeWorkerRow({
       meta={stop ? usageLimitStopMeta(t, stop) : <Meta bot={bot} worker={worker} host={host} />}
       detail={
         showChat ? (
-          <span className="block truncate text-2xs text-muted-foreground">{line2}</span>
+          <span dir="auto" className="block truncate text-2xs text-muted-foreground">
+            {line2}
+          </span>
         ) : null
       }
       onOpen={onOpen}

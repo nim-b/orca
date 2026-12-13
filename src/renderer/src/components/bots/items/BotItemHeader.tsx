@@ -32,6 +32,8 @@ import { NativeChatMessageTimestamp } from '../../native-chat/messages/rows/Nati
 import { cn } from '@/lib/class-names'
 import { BOT_ITEM_GUTTER } from './bot-item-gutter'
 
+const CHAT_TITLE_SLOT = '\u0000'
+
 export function BotItemHeader({
   bot,
   item,
@@ -54,6 +56,11 @@ export function BotItemHeader({
   const t = useTranslate()
   const now = useNow(60_000)
   const snoozed = isBotItemSnoozed(item, now)
+  const [beforeChatTitle, afterChatTitle] = t(
+    'bots.items.view.subWhere',
+    'Item {{number}} · {{chat}}',
+    { number: item.number, chat: CHAT_TITLE_SLOT }
+  ).split(CHAT_TITLE_SLOT)
   return (
     <div
       ref={headerRef}
@@ -64,12 +71,13 @@ export function BotItemHeader({
     >
       <div>
         <h2
+          dir="auto"
           title={item.title}
           className="line-clamp-2 break-words text-[15px] font-semibold leading-[21px] text-foreground [@media(max-height:620px)]:line-clamp-1"
         >
-          <span className="font-normal tabular-nums text-muted-foreground">
+          <bdi dir="ltr" className="font-normal tabular-nums text-muted-foreground">
             {formatBotItemNumber(item.number)}
-          </span>{' '}
+          </bdi>{' '}
           {item.title}
         </h2>
         <div className="mt-1 flex min-w-0 items-center gap-2">
@@ -84,10 +92,9 @@ export function BotItemHeader({
               number and the Chat row already say both). */}
           <p className="flex min-w-0 gap-1 text-xs text-muted-foreground">
             <span className="min-w-0 truncate @max-[360px]:hidden">
-              {t('bots.items.view.subWhere', 'Item {{number}} · {{chat}}', {
-                number: item.number,
-                chat: chatTitle
-              })}
+              {beforeChatTitle}
+              <bdi>{chatTitle}</bdi>
+              {afterChatTitle}
               {Number.isNaN(new Date(item.createdAt).getTime()) ? null : ' ·'}
             </span>
             <NativeChatMessageTimestamp
