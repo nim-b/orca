@@ -1,5 +1,6 @@
 import type { Terminal } from '@xterm/xterm'
 import { findIndicClusterRanges } from './terminal-indic-cluster-ranges'
+import { terminalBidiGeometry } from '../../../../../shared/terminal/bidi/terminal-bidi-addon'
 
 type ArabicShapingTerminal = Pick<Terminal, 'registerCharacterJoiner' | 'deregisterCharacterJoiner'>
 
@@ -166,7 +167,11 @@ export function registerArabicShapingJoiner(
 ): () => void {
   // Why: DOM renderer letter-spacing breaks grid alignment for joined runs, so join only while WebGL is the live renderer.
   const joinerId = terminal.registerCharacterJoiner((text) =>
-    isShapingActive() ? findShapingJoinRanges(text) : []
+    isShapingActive()
+      ? terminalBidiGeometry(terminal)
+        ? findIndicClusterRanges(text)
+        : findShapingJoinRanges(text)
+      : []
   )
   return () => {
     terminal.deregisterCharacterJoiner(joinerId)

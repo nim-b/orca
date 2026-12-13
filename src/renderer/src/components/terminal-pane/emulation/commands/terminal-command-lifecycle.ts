@@ -1,5 +1,6 @@
 import type { Terminal, IDisposable } from '@xterm/xterm'
 import { createOsc133CommandFinishedScanner } from '../../../../../../shared/terminal/output/terminal-osc133-command-finished'
+import { terminalBidiGeometry } from '../../../../../../shared/terminal/bidi/terminal-bidi-addon'
 
 type TerminalCommandLifecycleOptions = {
   onCommandFinished: (bestEffortExitCode: number | null) => void
@@ -21,8 +22,11 @@ export function createTerminalCommandLifecycle(options: TerminalCommandLifecycle
   return {
     handlePtyData: scanner.scan,
     attachXtermConsumer(terminal) {
-      // Consume OSC 133 even without side-effect authority so integration markers never paint.
-      const disposable = terminal.parser.registerOscHandler(133, () => true)
+      // Leave prompt markers available to the BiDi addon when it owns presentation.
+      const disposable = terminal.parser.registerOscHandler(
+        133,
+        () => !terminalBidiGeometry(terminal)
+      )
       disposables.push(disposable)
       return disposable
     },

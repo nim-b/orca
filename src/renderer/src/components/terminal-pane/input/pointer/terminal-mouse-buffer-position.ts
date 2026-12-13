@@ -1,4 +1,5 @@
 import type { Terminal } from '@xterm/xterm'
+import { terminalBidiGeometry } from '../../../../../../shared/terminal/bidi/terminal-bidi-addon'
 
 export function getTerminalBufferPositionForMouseEvent(
   terminal: Terminal,
@@ -22,8 +23,10 @@ export function getTerminalBufferPositionForMouseEvent(
     return null
   }
 
+  const row = Math.floor(relativeY / cellHeight) + terminal.buffer.active.viewportY
+  const visual = relativeX / cellWidth
   return {
-    x: Math.floor(relativeX / cellWidth) + 1,
-    y: Math.floor(relativeY / cellHeight) + terminal.buffer.active.viewportY + 1
+    x: (terminalBidiGeometry(terminal)?.visualToLogical(row, visual) ?? Math.floor(visual)) + 1,
+    y: row + 1
   }
 }
