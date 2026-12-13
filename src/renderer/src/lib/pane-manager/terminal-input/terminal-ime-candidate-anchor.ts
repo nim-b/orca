@@ -1,5 +1,6 @@
 import type { IDisposable, Terminal } from '@xterm/xterm'
 import { resolveCursorAgentImeAnchor, type TerminalImeAnchor } from './terminal-ime-anchor'
+import { terminalBidiGeometry } from '../../../../../shared/terminal/bidi/terminal-bidi-addon'
 
 type ImeAnchorCellMetrics = {
   cellWidth: number
@@ -74,6 +75,8 @@ export function installTerminalImeCandidateAnchor(terminal: Terminal): (() => vo
     cells: ImeAnchorCellMetrics,
     isCursorAgent: boolean
   ): void => {
+    const buffer = terminal.buffer.active
+    column = terminalBidiGeometry(terminal)?.logicalToVisual(buffer.baseY + row, column) ?? column
     const top = `${row * cells.cellHeight}px`
     const left = `${column * cells.cellWidth}px`
     writeStyle(textarea, 'top', top)

@@ -4,6 +4,7 @@ import '@/components/terminal-pane/terminal-styles'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { DashboardCardTerminalInput } from '../../../../shared/agent-status/presentation/dashboard-snapshot'
 import type { TerminalKittyKeyboardModeTracker } from '../../../../shared/terminal/protocol/input-modes/terminal-kitty-keyboard-mode-tracker'
+import { installExperimentalTerminalBidi } from '../../../../shared/terminal/bidi/terminal-bidi-addon'
 import { subscribeTranslationScope, translate } from '@/i18n/i18n'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { useAppStore } from '@/store/index'
@@ -66,6 +67,7 @@ export function openStandaloneTerminal(args: StandaloneTerminalArgs): Standalone
     return null
   }
   let disposed = false
+  installExperimentalTerminalBidi(terminal)
   let replayDepth = 0
 
   const disposeCompatibility = installPreviewTerminalCompatibility(terminal, {

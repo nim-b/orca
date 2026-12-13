@@ -1,3 +1,8 @@
+import {
+  terminalBidiGeometry,
+  type ExperimentalTerminalBidiAddon
+} from '../../../../../shared/terminal/bidi/terminal-bidi-addon'
+
 export type SentinelDivergence = {
   textCells: number
   missing: number
@@ -25,6 +30,7 @@ export type SentinelRenderInternals = {
   cellHeight: number
   backgroundRgb: readonly [red: number, green: number, blue: number]
   rendererState: SentinelRendererState
+  bidi?: ExperimentalTerminalBidiAddon
 }
 
 type BufferLineLike = {
@@ -96,6 +102,7 @@ export function reachRenderInternals(terminal: unknown): SentinelRenderInternals
       rows: term.rows,
       cols: term.cols,
       isPaused: service?._isPaused === true,
+      bidi: terminalBidiGeometry(term),
       canvas: renderer._canvas,
       cellWidth: cell.width,
       cellHeight: cell.height,
@@ -148,6 +155,10 @@ export function measureDivergence(
   let missing = 0
   for (let row = 0; row < rows; row++) {
     if (row === buffer.cursorY) {
+      continue
+    }
+    // The WebGL canvas intentionally omits these rows; native shaped DOM owns their ink.
+    if (internals.bidi?.cellBoxes(buffer.viewportY + row)) {
       continue
     }
     const line = buffer.getLine(buffer.viewportY + row)
