@@ -42,6 +42,8 @@ export function MobileBotMentionPill({
       data-bot-state={paused ? 'paused' : undefined}
       style={{
         display: 'inline-flex',
+        direction: 'ltr',
+        unicodeBidi: 'isolate',
         alignItems: 'center',
         gap: 4,
         maxWidth: '100%',

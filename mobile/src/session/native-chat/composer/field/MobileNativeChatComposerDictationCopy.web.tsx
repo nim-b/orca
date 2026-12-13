@@ -14,6 +14,8 @@ export const FIELD_TEXT_STYLE: CSSProperties = {
   lineHeight: `${S.COMPOSER_LINE_HEIGHT}px`,
   padding: `${S.MESSAGE_PADDING_VERTICAL}px ${S.MESSAGE_PADDING_HORIZONTAL}px`,
   whiteSpace: 'pre-wrap',
+  unicodeBidi: 'plaintext',
+  textAlign: 'start',
   overflowWrap: 'break-word',
   gridArea: '1 / 1'
 }

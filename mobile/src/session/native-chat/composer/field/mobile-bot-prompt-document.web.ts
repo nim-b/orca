@@ -71,7 +71,7 @@ const BaseExtensions = [
     group: 'block',
     content: 'inline*',
     parseHTML: () => [{ tag: 'p' }],
-    renderHTML: () => ['p', { style: 'margin:0' }, 0]
+    renderHTML: () => ['p', { dir: 'auto', style: 'margin:0;text-align:start' }, 0]
   }),
   Node.create({ name: 'text', group: 'inline' }),
   Extension.create({

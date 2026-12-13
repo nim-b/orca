@@ -11,6 +11,7 @@ import {
   MESSAGE_MIN_HEIGHT
 } from '../../../../components/composer-input/composer-input-styles'
 import { useThemedStyles } from '../../../../theme/themed-styles'
+import { mobileNativeChatComposerParagraphStyle } from './mobile-native-chat-composer-styles'
 
 export function MobileNativeChatComposerField({
   value,
@@ -47,7 +48,12 @@ export function MobileNativeChatComposerField({
       {skillToken && !dictationPreview ? (
         <TextInput
           ref={ref}
-          style={[composerInputStyles.messageText, floor, cap]}
+          style={[
+            composerInputStyles.messageText,
+            mobileNativeChatComposerParagraphStyle,
+            floor,
+            cap
+          ]}
           placeholder={placeholder}
           {...props}
         >
@@ -61,6 +67,7 @@ export function MobileNativeChatComposerField({
           value={value}
           style={[
             composerInputStyles.messageText,
+            mobileNativeChatComposerParagraphStyle,
             floor,
             cap,
             dictationPreview && frameStyles.hiddenText
