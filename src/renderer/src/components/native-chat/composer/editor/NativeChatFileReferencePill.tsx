@@ -133,7 +133,7 @@ export function NativeChatFileReferencePill({ node, selected }: NodeViewProps): 
     pill
   )
   return (
-    <NodeViewWrapper as="span" className="inline" contentEditable={false}>
+    <NodeViewWrapper as="span" dir="ltr" className="inline" contentEditable={false}>
       {canOpen || video ? (
         <button
           type="button"

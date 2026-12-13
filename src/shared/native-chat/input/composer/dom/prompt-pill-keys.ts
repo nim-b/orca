@@ -5,9 +5,11 @@ import type { EditorView } from '@tiptap/pm/view'
 const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/u
 
 function isRightToLeft(view: EditorView): boolean {
+  const { $from } = view.state.selection
+  const paragraph = $from.depth > 0 ? view.nodeDOM($from.before()) : null
   return (
-    RIGHT_TO_LEFT.test(view.state.selection.$from.parent.textContent) ||
-    getComputedStyle(view.dom).direction === 'rtl'
+    RIGHT_TO_LEFT.test($from.parent.textContent) ||
+    getComputedStyle(paragraph instanceof Element ? paragraph : view.dom).direction === 'rtl'
   )
 }
 

@@ -120,7 +120,8 @@ export const NativeChatSideChat = Node.create<{ placeholder: () => string }, Sid
   addOptions: () => ({ placeholder: () => '' }),
   // Set by the composer: whether Send opens this draft as a side chat.
   addStorage: () => ({ enabled: false }),
-  addNodeView: () => ReactNodeViewRenderer(NativeChatSideChatPill),
+  // The gap follows the paragraph's direction, outside the isolated pill.
+  addNodeView: () => ReactNodeViewRenderer(NativeChatSideChatPill, { className: 'me-1' }),
   addAttributes: () => ({ token: { default: '' } }),
   renderText: ({ node }) => node.attrs.token,
   renderHTML: ({ node }) => ['span', { 'data-native-chat-side-chat': '' }, node.attrs.token],
@@ -188,6 +189,7 @@ export const NativeChatSideChat = Node.create<{ placeholder: () => string }, Sid
                 () => {
                   const hint = document.createElement('span')
                   hint.textContent = text
+                  hint.dir = 'auto'
                   hint.setAttribute('aria-hidden', 'true')
                   hint.className = 'pointer-events-none select-none text-chat-foreground-faint'
                   return hint

@@ -22,12 +22,33 @@ function argValue(name) {
 
 const sessionId = argValue('--session-id') ?? argValue('--resume') ?? randomUUID()
 const write = (frame) => process.stdout.write(`${JSON.stringify(frame)}\n`)
+const streamedReply = process.env.ORCA_E2E_CLAUDE_STREAMED_REPLY
+  ? JSON.parse(process.env.ORCA_E2E_CLAUDE_STREAMED_REPLY)
+  : null
+const model = 'claude-sonnet-4-6'
+const permissionMode =
+  argValue('--permission-mode') ??
+  (args.includes('--dangerously-skip-permissions') ? 'bypassPermissions' : 'default')
+const models = [
+  { value: 'default', resolvedModel: model, displayName: 'Default', supportsEffort: false }
+]
+const account = {
+  apiProvider: 'firstParty',
+  tokenSource: 'none',
+  apiKeySource: 'ANTHROPIC_API_KEY'
+}
 const initializeResponse = {
   commands: [],
-  models: [{ value: 'default', displayName: 'Default', description: '' }],
-  account: {},
+  models,
+  account,
+  current_permission_mode: permissionMode,
   output_style: 'default',
   available_output_styles: ['default']
+}
+const controlResponses = {
+  initialize: initializeResponse,
+  list_models: { models },
+  get_settings: { applied: { model }, effective: {} }
 }
 
 // A prompt containing "slow" runs until it is interrupted; one containing "plugin-ui" first gets the
@@ -254,49 +275,71 @@ function startTurn(frame) {
     })
     return
   }
-  turnTimer = setTimeout(
-    () => {
-      turnTimer = null
-      if (pluginUi) {
-        const ui = { type: 'system', plugin: 'e2e-board', session_id: sessionId }
-        write({
-          ...ui,
-          subtype: 'ui_status',
-          text: 'PR 6 · 진행 13 · 대기 6   /board',
-          uuid: randomUUID()
-        })
-        write({
-          ...ui,
-          subtype: 'ui_toast',
-          text: 'Board synced',
-          timeout_ms: 3000,
-          uuid: randomUUID()
-        })
-      }
+  const message = { id: randomUUID(), type: 'message', role: 'assistant', model }
+  const emitEvent = (event) =>
+    write({
+      type: 'stream_event',
+      uuid: randomUUID(),
+      session_id: sessionId,
+      parent_tool_use_id: null,
+      event
+    })
+  const emitTextDelta = (text) =>
+    emitEvent({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text } })
+  const response = streamedReply ? streamedReply.partial + streamedReply.tail : replyText
+  if (streamedReply) {
+    emitEvent({ type: 'message_start', message: { ...message, content: [] } })
+    emitEvent({ type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } })
+    emitTextDelta(streamedReply.partial)
+  }
+  function finishTurn() {
+    // Let the spec observe the partial reply before the final frame replaces it.
+    if (streamedReply && !fs.existsSync(streamedReply.releasePath)) {
+      turnTimer = setTimeout(finishTurn, 50)
+      return
+    }
+    turnTimer = null
+    if (pluginUi) {
+      const ui = { type: 'system', plugin: 'e2e-board', session_id: sessionId }
       write({
-        type: 'assistant',
-        uuid: randomUUID(),
-        session_id: sessionId,
-        parent_tool_use_id: null,
-        message: {
-          id: randomUUID(),
-          role: 'assistant',
-          model: 'claude-fake',
-          content: [{ type: 'text', text: replyText }]
-        }
+        ...ui,
+        subtype: 'ui_status',
+        text: 'PR 6 · 진행 13 · 대기 6   /board',
+        uuid: randomUUID()
       })
       write({
-        type: 'result',
-        subtype: 'success',
-        uuid: randomUUID(),
-        session_id: sessionId,
-        is_error: false,
-        terminal_reason: 'completed',
-        result: replyText
+        ...ui,
+        subtype: 'ui_toast',
+        text: 'Board synced',
+        timeout_ms: 3000,
+        uuid: randomUUID()
       })
-    },
-    slow ? SLOW_TURN_MS : TURN_MS
-  )
+    }
+    if (streamedReply) {
+      emitTextDelta(streamedReply.tail)
+    }
+    write({
+      type: 'assistant',
+      uuid: randomUUID(),
+      session_id: sessionId,
+      parent_tool_use_id: null,
+      message: { ...message, content: [{ type: 'text', text: response }] }
+    })
+    if (streamedReply) {
+      emitEvent({ type: 'content_block_stop', index: 0 })
+      emitEvent({ type: 'message_stop' })
+    }
+    write({
+      type: 'result',
+      subtype: 'success',
+      uuid: randomUUID(),
+      session_id: sessionId,
+      is_error: false,
+      terminal_reason: 'completed',
+      result: response
+    })
+  }
+  turnTimer = setTimeout(finishTurn, slow ? SLOW_TURN_MS : TURN_MS)
 }
 
 function interruptTurn() {
@@ -352,7 +395,7 @@ process.stdin.on('data', (chunk) => {
       response: {
         subtype: 'success',
         request_id: frame.request_id,
-        response: subtype === 'initialize' ? initializeResponse : {}
+        response: controlResponses[subtype] ?? {}
       }
     })
     if (subtype === 'initialize' && !initSent) {
@@ -362,13 +405,13 @@ process.stdin.on('data', (chunk) => {
         subtype: 'init',
         session_id: sessionId,
         uuid: randomUUID(),
-        model: 'claude-fake',
+        model,
         cwd: process.cwd(),
         tools: [],
         mcp_servers: [],
-        permissionMode: 'default',
+        permissionMode,
         slash_commands: [],
-        apiKeySource: 'none',
+        apiKeySource: account.apiKeySource,
         output_style: 'default'
       })
     }
