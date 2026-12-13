@@ -48,7 +48,8 @@ config.watchFolders = Array.from(new Set([...(config.watchFolders ?? []), shared
 config.resolver.extraNodeModules = {
   ...config.resolver.extraNodeModules,
   react: path.join(projectRoot, 'node_modules', 'react'),
-  'react-native': path.join(projectRoot, 'node_modules', 'react-native')
+  'react-native': path.join(projectRoot, 'node_modules', 'react-native'),
+  'bidi-js': path.join(projectRoot, 'node_modules', 'bidi-js')
 }
 
 const defaultResolveRequest = config.resolver.resolveRequest

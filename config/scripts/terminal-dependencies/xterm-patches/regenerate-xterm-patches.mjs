@@ -476,6 +476,9 @@ export function regenerateXtermPatches({
       writeFileSync(sourcePatchPath, canonicalSource)
       log(`  wrote ${packageEntry.patch} (${Buffer.byteLength(regenerated)} bytes)`)
       log(`  wrote ${packageEntry.sourcePatch} (${Buffer.byteLength(canonicalSource)} bytes)`)
+      if (packageEntry.legacy) {
+        continue
+      }
       if (!lockfileHasPatchEntry(lockfile, packageKey)) {
         pendingInstall.push(packageKey)
         log(`  pnpm-lock.yaml has no entry for ${packageKey} yet; run pnpm install`)
@@ -487,7 +490,10 @@ export function regenerateXtermPatches({
       continue
     }
 
-    if (!lockfileHasPatchEntry(lockfile, packageKey)) {
+    // Legacy patches are unregistered, so only their reproducibility is checked.
+    if (packageEntry.legacy) {
+      // no lockfile entry to verify
+    } else if (!lockfileHasPatchEntry(lockfile, packageKey)) {
       failures.push(
         `${packageKey}: pnpm-lock.yaml has no patchedDependencies entry. Run pnpm install.`
       )

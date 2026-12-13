@@ -214,7 +214,6 @@ patchedDependencies:
   '@xterm/addon-serialize@0.15.0-beta.334': 7a09a533ecd8c7ebc6b1292d4356321d0744d00abad71b8e7785e7a3e40a5e3c
   '@xterm/addon-webgl@0.20.0-beta.333': d63c0602c130d3cb26d9b3f2df0bca4103d9cab5de217d130952ab1d3798c703
   '@xterm/headless@6.1.0-beta.338': a8f3621e470984c1423cf9f03deb0d17e6d3c8b02d5047127854cd768443a984
-  '@xterm/xterm@6.1.0-beta.340': 2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e
   app-builder-lib@26.15.3: 9f0d3984f8674cd743144772dd4585bc787803aa26b3389ec1f5a82ee6bdee52
   electron-updater@6.8.12: 9144575ec23dd46d4c7085df9c564a32ddfbbd19ebc1ce6a1672204b2dccc5df
   i18next-cli@1.74.2: 2ee32eef742615cd133e1a6940f027deb3723a8430bb7953bba3a6769b0aac47
@@ -421,37 +420,40 @@ importers:
         version: 0.3.1(patch_hash=5d0ec04c18c7d6ca0ee781618004b2c3743533ca3e630f64196a5c0623db4ecd)
       '@xterm/addon-fit':
         specifier: 0.12.0-beta.336
-        version: 0.12.0-beta.336(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.12.0-beta.336(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-image':
         specifier: 0.10.0-beta.335
-        version: 0.10.0-beta.335(patch_hash=0e59fbda613df16cdfeaeca8b8d812c87dd612b585ce0a417a41f0848a9ef003)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.10.0-beta.335(patch_hash=0e59fbda613df16cdfeaeca8b8d812c87dd612b585ce0a417a41f0848a9ef003)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-ligatures':
         specifier: 0.11.0-beta.334
-        version: 0.11.0-beta.334(patch_hash=47405b9994b5acf1b4e90b49250358c1ca03649854d59560e7732b72fe336920)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.11.0-beta.334(patch_hash=47405b9994b5acf1b4e90b49250358c1ca03649854d59560e7732b72fe336920)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-search':
         specifier: 0.17.0-beta.334
-        version: 0.17.0-beta.334(patch_hash=e6064766fd7c283b0b7036915fafa0a7713d03bd7eb17db39b2ff52cdc53483b)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.17.0-beta.334(patch_hash=e6064766fd7c283b0b7036915fafa0a7713d03bd7eb17db39b2ff52cdc53483b)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-serialize':
         specifier: 0.15.0-beta.334
-        version: 0.15.0-beta.334(patch_hash=7a09a533ecd8c7ebc6b1292d4356321d0744d00abad71b8e7785e7a3e40a5e3c)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.15.0-beta.334(patch_hash=7a09a533ecd8c7ebc6b1292d4356321d0744d00abad71b8e7785e7a3e40a5e3c)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-unicode11':
         specifier: 0.10.0-beta.334
-        version: 0.10.0-beta.334(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.10.0-beta.334(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-web-links':
         specifier: 0.13.0-beta.334
-        version: 0.13.0-beta.334(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.13.0-beta.334(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/addon-webgl':
         specifier: 0.20.0-beta.333
-        version: 0.20.0-beta.333(patch_hash=d63c0602c130d3cb26d9b3f2df0bca4103d9cab5de217d130952ab1d3798c703)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))
+        version: 0.20.0-beta.333(patch_hash=d63c0602c130d3cb26d9b3f2df0bca4103d9cab5de217d130952ab1d3798c703)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)
       '@xterm/headless':
         specifier: 6.1.0-beta.338
         version: 6.1.0-beta.338(patch_hash=a8f3621e470984c1423cf9f03deb0d17e6d3c8b02d5047127854cd768443a984)
       '@xterm/xterm':
-        specifier: 6.1.0-beta.340
-        version: 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+        specifier: https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
+        version: https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
       agent-browser:
         specifier: 0.45.0
         version: 0.45.0
+      bidi-js:
+        specifier: 1.1.0
+        version: 1.1.0
       bun:
         specifier: 1.4.5
         version: 1.4.5
@@ -4593,6 +4595,7 @@ packages:
 
   '@xterm/addon-fit@0.12.0-beta.336':
     resolution: {integrity: sha512-GaP1onQgAR6DD7vSqg6Yv+RgPpWNweu0nAgjV2/iNCfxSK77K7McV4Z6K1g9NBl2WO5Y8LcHm4Ei9WAni44qXg==}
+    version: 0.12.0-beta.336
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4602,6 +4605,7 @@ packages:
 
   '@xterm/addon-image@0.10.0-beta.335':
     resolution: {integrity: sha512-7iGE2455YETmJF+BePQthrC9MKdeMHZ+usY9j4G/U8l8wu7bCukgvAsWu0y1vQYW8UN1s6GQFOESqEhdvVwuew==}
+    version: 0.10.0-beta.335
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4611,6 +4615,7 @@ packages:
 
   '@xterm/addon-ligatures@0.11.0-beta.334':
     resolution: {integrity: sha512-EoiKl3uqnSPlKLoUf6dwSDdSy5JG18/ahWYrpQXczlLte0H3Mry7c0J/XDAKw+VtItCWHztpC0bUjXHtP0Awsw==}
+    version: 0.11.0-beta.334
     engines: {node: '>8.0.0'}
     peerDependencies:
       '@types/xterm__xterm': '*'
@@ -4621,6 +4626,7 @@ packages:
 
   '@xterm/addon-search@0.17.0-beta.334':
     resolution: {integrity: sha512-EWfEkYY5Dx7/NxPkjsd/11s81TXgdnPa2fSpDmI9dEzqrk3OTdNqFArmDlunmKs6WSsawwjGpacxfkihDfRvTA==}
+    version: 0.17.0-beta.334
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4630,6 +4636,7 @@ packages:
 
   '@xterm/addon-serialize@0.15.0-beta.334':
     resolution: {integrity: sha512-3h9JG/MS4WljK8dDK7C/sQPDCq4SpYL2qVTYxm20Bd1NwFDFrRrgRVe7NGORrvA2miJh4nDI2gNzN1qXrAj3tw==}
+    version: 0.15.0-beta.334
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4639,6 +4646,7 @@ packages:
 
   '@xterm/addon-unicode11@0.10.0-beta.334':
     resolution: {integrity: sha512-fTuRLTlQkjLWQ/csZCgC5W+W8HmfT12bg+6oiQySTyPLmfqVWd0I1I9WIYcB24YKAsY6CjfBExPz/VSwe1OTaw==}
+    version: 0.10.0-beta.334
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4648,6 +4656,7 @@ packages:
 
   '@xterm/addon-web-links@0.13.0-beta.334':
     resolution: {integrity: sha512-D3tMxeJJnF5RPJsdEdCCXyO5JgmdSDV4KFRO8xypqZL5FIHH1GnVNjxGCH082VYIWayeDIENd372lVNV+BiW4w==}
+    version: 0.13.0-beta.334
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4657,6 +4666,7 @@ packages:
 
   '@xterm/addon-webgl@0.20.0-beta.333':
     resolution: {integrity: sha512-XtI5fOB4rpnaTGMZKjpapCY9a1p/lJzRnPQK6J85WPTySEZbeVax04G3Nkd35HFtXrGC26xRMQlFQEmsE8DbeQ==}
+    version: 0.20.0-beta.333
     peerDependencies:
       '@types/xterm__xterm': '*'
       '@xterm/xterm': ^6.1.0-beta.340
@@ -4667,8 +4677,9 @@ packages:
   '@xterm/headless@6.1.0-beta.338':
     resolution: {integrity: sha512-zw+xYbky9x5RGgSk6iY19RoWUS8syJUogFPZaYWUQU9gAnLgQgzbbbszSrEG+RzyG6O3kVFZcfBUbn3cccRvtg==}
 
-  '@xterm/xterm@6.1.0-beta.340':
-    resolution: {integrity: sha512-lZcQAUI/CRT5MktEUmmEOo+MIDSEJjuHB2FxNNyJocr9jX114w2r5NL+xgTmCUmXE3YvzC79OnXOvBkLfVs8Gw==}
+  '@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz':
+    resolution: {integrity: sha512-E1CiOLYDXfC8CWNAm5OGQ1Jt8ljh5sWGPQBpPl3st59pyzcN9pohOL53VnjNgsX8BEptrStb1BYUguD1bKZ0hA==, tarball: https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz}
+    version: 6.1.0-beta.340
 
   abbrev@4.0.0:
     resolution: {integrity: sha512-a1wflyaL0tHtJSmLSOVybYhy22vRih4eduhhrkcjgrWGnRfrZtovJ2FRjxuTtkkj47O/baf0R86QU5OuYpz8fA==}
@@ -4821,6 +4832,9 @@ packages:
 
   bcrypt-pbkdf@1.0.2:
     resolution: {integrity: sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w==}
+
+  bidi-js@1.1.0:
+    resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
 
   bluebird@3.7.2:
     resolution: {integrity: sha512-XpNj6GDQzdfW+r2Wnn7xiSAd7TM3jzkxGXBGTtWKuSXv1xUV+azxAm8jdWZN06QTQk+2N2XB9jRDkvbmQmcRtg==}
@@ -10962,43 +10976,43 @@ snapshots:
 
   '@xmldom/xmldom@0.8.15': {}
 
-  '@xterm/addon-fit@0.12.0-beta.336(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-fit@0.12.0-beta.336(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
-  '@xterm/addon-image@0.10.0-beta.335(patch_hash=0e59fbda613df16cdfeaeca8b8d812c87dd612b585ce0a417a41f0848a9ef003)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-image@0.10.0-beta.335(patch_hash=0e59fbda613df16cdfeaeca8b8d812c87dd612b585ce0a417a41f0848a9ef003)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
-  '@xterm/addon-ligatures@0.11.0-beta.334(patch_hash=47405b9994b5acf1b4e90b49250358c1ca03649854d59560e7732b72fe336920)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-ligatures@0.11.0-beta.334(patch_hash=47405b9994b5acf1b4e90b49250358c1ca03649854d59560e7732b72fe336920)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
       lru-cache: 11.5.1
       opentype.js: 2.0.0
 
-  '@xterm/addon-search@0.17.0-beta.334(patch_hash=e6064766fd7c283b0b7036915fafa0a7713d03bd7eb17db39b2ff52cdc53483b)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-search@0.17.0-beta.334(patch_hash=e6064766fd7c283b0b7036915fafa0a7713d03bd7eb17db39b2ff52cdc53483b)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
-  '@xterm/addon-serialize@0.15.0-beta.334(patch_hash=7a09a533ecd8c7ebc6b1292d4356321d0744d00abad71b8e7785e7a3e40a5e3c)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-serialize@0.15.0-beta.334(patch_hash=7a09a533ecd8c7ebc6b1292d4356321d0744d00abad71b8e7785e7a3e40a5e3c)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
-  '@xterm/addon-unicode11@0.10.0-beta.334(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-unicode11@0.10.0-beta.334(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
-  '@xterm/addon-web-links@0.13.0-beta.334(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-web-links@0.13.0-beta.334(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
-  '@xterm/addon-webgl@0.20.0-beta.333(patch_hash=d63c0602c130d3cb26d9b3f2df0bca4103d9cab5de217d130952ab1d3798c703)(@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e))':
+  '@xterm/addon-webgl@0.20.0-beta.333(patch_hash=d63c0602c130d3cb26d9b3f2df0bca4103d9cab5de217d130952ab1d3798c703)(@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz)':
     dependencies:
-      '@xterm/xterm': 6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)
+      '@xterm/xterm': https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz
 
   '@xterm/headless@6.1.0-beta.338(patch_hash=a8f3621e470984c1423cf9f03deb0d17e6d3c8b02d5047127854cd768443a984)': {}
 
-  '@xterm/xterm@6.1.0-beta.340(patch_hash=2d25a6c3e3757e98ed04bc15582ebc3b2775b27963b56026484e91637704014e)': {}
+  '@xterm/xterm@https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz': {}
 
   abbrev@4.0.0: {}
 
@@ -11160,6 +11174,10 @@ snapshots:
   bcrypt-pbkdf@1.0.2:
     dependencies:
       tweetnacl: 0.14.5
+
+  bidi-js@1.1.0:
+    dependencies:
+      require-from-string: 2.0.2
 
   bluebird@3.7.2: {}
 
