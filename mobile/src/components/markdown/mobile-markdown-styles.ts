@@ -2,8 +2,7 @@ import { StyleSheet, type TextStyle } from 'react-native'
 import { radii, spacing, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet, themedStyles } from '../../theme/themed-styles'
 
-/** Lifts the 13pt base to 14pt body text for documents (file preview, PR bodies); headings scale with it. */
-export const MOBILE_MARKDOWN_DOCUMENT_SCALE = 14 / 13
+export * from './mobile-markdown-text-styles'
 
 // Typed as number so the chat ramp can set its own gaps.
 const BLOCK_GAP: number = spacing.lg
@@ -90,14 +89,22 @@ export const stylesSheet = themedStyleSheet((colors) => ({
   calloutTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   calloutTitleText: { fontSize: 13, fontWeight: '600' },
   quote: {
-    borderLeftWidth: 2,
-    borderLeftColor: colors.borderSubtle,
-    borderTopRightRadius: radii.surface,
-    borderBottomRightRadius: radii.surface,
     backgroundColor: colors.chatPanel,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     gap: spacing.sm
+  },
+  quoteRail: {
+    borderLeftWidth: 2,
+    borderLeftColor: colors.borderSubtle,
+    borderTopRightRadius: radii.surface,
+    borderBottomRightRadius: radii.surface
+  },
+  chatQuoteRail: {
+    borderStartWidth: 2,
+    borderStartColor: colors.borderSubtle,
+    borderTopEndRadius: radii.surface,
+    borderBottomEndRadius: radii.surface
   },
   quoteText: {
     fontSize: 13,
@@ -267,20 +274,6 @@ export const stylesSheet = themedStyleSheet((colors) => ({
   // Room around a heading after other blocks: none in the compact ramp.
   headingSpacing: {}
 }))
-
-/** A style's size and line height under the reader's zoom and line spacing; null at 1x, where the sheet holds. */
-export function scaledMarkdownText(
-  style: { fontSize: number; lineHeight: number },
-  textScale: number,
-  lineSpacing = 1
-): { fontSize: number; lineHeight: number } | null {
-  return textScale !== 1 || lineSpacing !== 1
-    ? {
-        fontSize: style.fontSize * textScale,
-        lineHeight: style.lineHeight * textScale * lineSpacing
-      }
-    : null
-}
 
 export type MarkdownStyles = ReturnType<typeof stylesSheet.resolve>
 
