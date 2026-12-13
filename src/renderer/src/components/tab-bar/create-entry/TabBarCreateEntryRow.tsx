@@ -168,7 +168,12 @@ export function EntryActionRow({
           {presentation.prioritizeFilename ? (
             <FilenameFirstPath path={presentation.detail} />
           ) : (
-            <span className="min-w-0 flex-1 truncate">{presentation.detail}</span>
+            <span
+              dir={option.kind === 'tab' ? 'auto' : undefined}
+              className="min-w-0 flex-1 truncate"
+            >
+              {presentation.detail}
+            </span>
           )}
         </>
       ) : null}

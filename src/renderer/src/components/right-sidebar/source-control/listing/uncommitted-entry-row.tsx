@@ -179,9 +179,9 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
         })}
         <div className="min-w-0 flex-1 text-xs">
           <span className="min-w-0 block truncate">
-            <span className="text-foreground">{fileName}</span>
+            <bdi className="text-foreground">{fileName}</bdi>
             {showPathHint && dirPath && (
-              <span className="ml-1.5 text-[11px] text-muted-foreground">{dirPath}</span>
+              <bdi className="ml-1.5 text-[11px] text-muted-foreground">{dirPath}</bdi>
             )}
           </span>
           {conflictLabel && (

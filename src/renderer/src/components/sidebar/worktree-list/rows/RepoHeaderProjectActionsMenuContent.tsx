@@ -129,7 +129,9 @@ export function RepoHeaderProjectActionsMenuContent({
                 disabled={repo.projectGroupId === group.id}
                 onSelect={() => actions.onMoveProjectToGroup(repo, group.id)}
               >
-                <span className="max-w-48 truncate">{group.name}</span>
+                <span dir="auto" className="max-w-48 truncate">
+                  {group.name}
+                </span>
               </DropdownMenuItem>
             ))}
           </DropdownMenuSubContent>

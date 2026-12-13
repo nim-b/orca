@@ -27,7 +27,9 @@ function RepoBadgeLabel({ name, color, repo, className, badgeClassName }: RepoBa
   return (
     <span className={cn('inline-flex min-w-0 items-center gap-1.5', className)}>
       {repo ? <RepoMark repo={repo} /> : <RepoBadgeMark color={color} className={badgeClassName} />}
-      <span className="truncate">{name}</span>
+      <span dir="auto" className="truncate">
+        {name}
+      </span>
     </span>
   )
 }

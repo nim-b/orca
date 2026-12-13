@@ -61,7 +61,9 @@ export function RecentTabSwitcherOverlay({
                 )}
               >
                 <TabIcon item={item} />
-                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                <span dir="auto" className="min-w-0 flex-1 truncate">
+                  {item.label}
+                </span>
                 {item.ownerWindowKey ? <WindowMarkerBadge windowKey={item.ownerWindowKey} /> : null}
                 {item.isDirty === true ? (
                   <span className="size-1.5 shrink-0 rounded-full bg-muted-foreground" />

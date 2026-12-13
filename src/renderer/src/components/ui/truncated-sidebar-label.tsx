@@ -93,7 +93,7 @@ export function TruncatedSidebarLabel({
   }, [measureTruncated, text])
 
   const label = (
-    <span ref={handleRef} className={cn(VARIANT_CLASS_NAMES[variant], className)}>
+    <span ref={handleRef} dir="auto" className={cn(VARIANT_CLASS_NAMES[variant], className)}>
       {text}
     </span>
   )
@@ -110,7 +110,7 @@ export function TruncatedSidebarLabel({
         sideOffset={tooltipSideOffset}
         className="max-w-80 whitespace-normal break-all text-left"
       >
-        {text}
+        <bdi>{text}</bdi>
       </TooltipContent>
     </Tooltip>
   )

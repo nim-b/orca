@@ -121,7 +121,7 @@ export function ProjectGroupDeleteDialog({
                 'Delete <name>{{name}}</name>.'
               )}
               values={{ name: groupName }}
-              components={{ name: <span className="break-all font-medium text-foreground" /> }}
+              components={{ name: <bdi className="break-all font-medium text-foreground" /> }}
             />
           </DialogDescription>
         </DialogHeader>
@@ -143,7 +143,12 @@ export function ProjectGroupDeleteDialog({
                   )}
                 >
                   {listedProjects.visible.map((projectName, index) => (
-                    <li key={`${projectName}:${index}`} className="truncate" title={projectName}>
+                    <li
+                      key={`${projectName}:${index}`}
+                      dir="auto"
+                      className="truncate"
+                      title={projectName}
+                    >
                       {projectName}
                     </li>
                   ))}

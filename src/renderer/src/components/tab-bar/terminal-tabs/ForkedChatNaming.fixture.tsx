@@ -34,6 +34,12 @@ const CHATS: Chat[] = [
     forkedFrom: { sessionId: 'fork', plainName: true }
   },
   { id: 'unnamed-fork', name: null, forkedFrom: { sessionId: 'original', plainName: true } },
+  { id: 'rtl-original', name: 'إعداد البريد باستخدام IMAP (Exchange)', forkedFrom: null },
+  {
+    id: 'rtl-fork',
+    name: 'إعداد البريد باستخدام IMAP (Exchange)',
+    forkedFrom: { sessionId: 'rtl-original', plainName: true }
+  },
   { id: 'plan', name: 'Plan the migration', forkedFrom: null },
   // Older build's title for "Plan the migration": the suffix is dropped.
   { id: 'legacy-fork', name: 'Plan the migration fork', forkedFrom: { sessionId: 'plan' } },
@@ -160,6 +166,13 @@ export const tabsFromFeed = defineFixture({
       />
     </div>
   )
+})
+
+export const mixedDirection = defineFixture({
+  width: 620,
+  store,
+  setup: stubNamingFeed,
+  render: () => <TabStrip ids={['rtl-original', 'rtl-fork']} width={150} activeId="rtl-original" />
 })
 
 function hoverCard(id: string) {
