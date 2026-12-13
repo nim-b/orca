@@ -26,7 +26,7 @@ export function NativeChatSkillPill({ node, selected }: NodeViewProps): React.JS
   const token = String(node.attrs.token)
   const label = skillLabel(token)
   return (
-    <NodeViewWrapper as="span" className="inline" contentEditable={false}>
+    <NodeViewWrapper as="span" dir="ltr" className="inline" contentEditable={false}>
       <NativeChatPromptPill
         icon={Package}
         label={label}

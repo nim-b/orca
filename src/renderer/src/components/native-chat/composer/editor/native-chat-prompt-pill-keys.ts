@@ -19,11 +19,13 @@ function pillBeside(state: EditorState, side: 'before' | 'after'): ProseMirrorNo
 
 const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/u
 
-function isRightToLeft(view: EditorView): boolean {
-  return (
-    RIGHT_TO_LEFT.test(view.state.selection.$from.parent.textContent) ||
-    getComputedStyle(view.dom).direction === 'rtl'
-  )
+function needsBidiArrowNavigation(view: EditorView): boolean {
+  const { $from } = view.state.selection
+  if (RIGHT_TO_LEFT.test($from.parent.textContent)) {
+    return true
+  }
+  const paragraph = $from.depth > 0 ? view.nodeDOM($from.before()) : null
+  return getComputedStyle(paragraph instanceof Element ? paragraph : view.dom).direction === 'rtl'
 }
 
 /** Backspace or Delete takes a pill beside the caret in one press, and a plain arrow steps over it
@@ -39,13 +41,13 @@ export function nativeChatPromptPillKey(
     return false
   }
   const arrow = key === 'ArrowLeft' || key === 'ArrowRight'
-  // Left is forward in right-to-left text; leave arrows there to ProseMirror, which knows that.
-  if (arrow && isRightToLeft(view)) {
-    return false
-  }
   const side = key === 'Backspace' || key === 'ArrowLeft' ? 'before' : 'after'
   const pill = pillBeside(state, side)
   if (!pill) {
+    return false
+  }
+  // Let ProseMirror handle visual arrow movement beside atoms in bidirectional text.
+  if (arrow && needsBidiArrowNavigation(view)) {
     return false
   }
   const at = state.selection.from
