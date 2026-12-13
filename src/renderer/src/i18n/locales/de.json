@@ -12148,7 +12148,6 @@
           "d9c0df9673": "Zeilenhöhe",
           "bb4ac88514": "Schriftstärke",
           "5ae74b7796": "Terminaltypografie",
-          "a157b95a08": "Schriftfamilie",
           "kitty_import": "Aus Kitty importieren",
           "a14a427ae4": "Stärke der Trennlinie zwischen Bereichen.",
           "835aad4f9d": "Trennlinienstärke"
@@ -14117,7 +14116,6 @@
             "20ce287cc6": "Stärke",
             "98c18f2c77": "Legt die Schriftstärke des Terminal-Texts fest.",
             "b0bb76ae6b": "Schriftart",
-            "0acdc17891": "Standardschriftfamilie für neue Terminal-Bereiche und direkte Aktualisierungen.",
             "33031c1465": "Textgröße",
             "0fe0073f0c": "Standardschriftgröße im Terminal für neue Bereiche und Aktualisierungen bestehender Bereiche.",
             "ask_before_closing_running_terminals_description": "Vor dem Schließen eines Terminals mit laufendem Befehl oder Agenten eine Bestätigung anzeigen.",
@@ -14189,7 +14187,6 @@
             "1b00063795": "Vor dem Schließen laufender Terminals nachfragen",
             "e4d3288a81": "Helles Design",
             "3fdccf0277": "Vertikaler Innenabstand",
-            "651c993c32": "Schriftfamilie",
             "64f6b4fdf6": "Fokus folgt der Maus",
             "kitty_import": "Aus Kitty importieren",
             "kitty_import_description": "Einmaliger Import unterstützter Einstellungen aus kitty.conf.",

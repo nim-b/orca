@@ -19,7 +19,7 @@ import {
   resolveTerminalBoldBrightColors,
   resolveTerminalScrollOnUserInput
 } from '@/lib/pane-manager/pane-terminal-options'
-import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
+import { buildDesktopTerminalFontFamily } from '@/lib/terminal/appearance/terminal-font-family'
 import { pluginFontFamilyWhenLoaded } from '@/store/plugins/appearance/plugin-fonts'
 import { buildWindowsPtyCompatibilityOptions } from '@/lib/pane-manager/terminal-protocol/windows-pty-compatibility'
 import { buildTerminalKeyboardProtocolOptions } from '@/lib/pane-manager/terminal-protocol/terminal-keyboard-protocol'
@@ -173,7 +173,7 @@ export function createTerminalPaneManagerOptions(
         ...buildWindowsPtyCompatibilityOptions(ptyBackendContext),
         ...buildTerminalKeyboardProtocolOptions(ptyBackendContext),
         fontSize: currentSettings?.terminalFontSize ?? 14,
-        fontFamily: buildFontFamily(
+        fontFamily: buildDesktopTerminalFontFamily(
           pluginFontFamilyWhenLoaded(currentSettings?.terminalFontFamily ?? '')
         ),
         fontWeight: terminalFontWeights.fontWeight,

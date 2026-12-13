@@ -1,3 +1,5 @@
+export const BUNDLED_TERMINAL_FONT_FAMILIES = ['Vazir Code', 'Vazirmatn'] as const
+
 export const DEFAULT_TERMINAL_FONT_WEIGHT = 500
 export const TERMINAL_FONT_WEIGHT_MIN = 100
 export const TERMINAL_FONT_WEIGHT_MAX = 900

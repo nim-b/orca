@@ -6916,7 +6916,6 @@
             "20ce287cc6": "peso",
             "98c18f2c77": "Controla o peso da fonte do texto do terminal.",
             "b0bb76ae6b": "fonte",
-            "0acdc17891": "Família de fonte padrão do terminal para novos painéis e atualizações em tempo real.",
             "33031c1465": "tamanho do texto",
             "0fe0073f0c": "Tamanho de fonte padrão do terminal para novos painéis e atualizações em tempo real.",
             "ask_before_closing_running_terminals_description": "Mostra uma confirmação antes de fechar um terminal que tem um comando ou agente em execução.",
@@ -6990,7 +6989,6 @@
             "1b00063795": "Perguntar Antes de Fechar Terminais em Execução",
             "e4d3288a81": "Tema Claro",
             "3fdccf0277": "Espaçamento Interno Vertical",
-            "651c993c32": "Família de Fonte",
             "64f6b4fdf6": "Foco Segue o Mouse",
             "781f49d942": "divisor",
             "77d9f9cd55": "Controla a linha divisória entre painéis no modo claro.",
@@ -9013,7 +9011,6 @@
           "d9c0df9673": "Altura de Linha",
           "bb4ac88514": "Peso da Fonte",
           "5ae74b7796": "Tipografia do Terminal",
-          "a157b95a08": "Família de Fonte",
           "a14a427ae4": "Espessura da linha divisória entre painéis.",
           "835aad4f9d": "Espessura do Divisor"
         },

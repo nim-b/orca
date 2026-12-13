@@ -11268,7 +11268,6 @@
           "d9c0df9673": "Altura de línea",
           "bb4ac88514": "Peso de fuente",
           "5ae74b7796": "Tipografía del terminal",
-          "a157b95a08": "Familia de fuentes",
           "kitty_import": "Importar desde Kitty",
           "a14a427ae4": "Grosor de la línea divisoria del panel.",
           "835aad4f9d": "Grosor del divisor"
@@ -13223,7 +13222,6 @@
             "20ce287cc6": "peso",
             "98c18f2c77": "Controla el grosor de la fuente del texto del terminal.",
             "b0bb76ae6b": "fuente",
-            "0acdc17891": "Familia de fuentes predeterminada del terminal para nuevos paneles y actualizaciones en vivo.",
             "33031c1465": "tamaño del texto",
             "0fe0073f0c": "Tamaño de fuente predeterminado del terminal para nuevos paneles y actualizaciones en vivo.",
             "warp_import": {
@@ -13309,7 +13307,6 @@
             "1b00063795": "Preguntar antes de cerrar terminales en ejecución",
             "e4d3288a81": "Tema claro",
             "3fdccf0277": "Relleno vertical",
-            "651c993c32": "Familia de fuentes",
             "64f6b4fdf6": "El foco sigue al mouse",
             "kitty_import": "Importar desde Kitty",
             "kitty_import_description": "Importación única de los ajustes compatibles de kitty.conf.",

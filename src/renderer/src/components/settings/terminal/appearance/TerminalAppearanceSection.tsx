@@ -2,6 +2,7 @@ import { Cat } from 'lucide-react'
 import { Fragment, useState, type ReactNode } from 'react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { TerminalThemeSlot } from '../../../../../../shared/terminal-themes/terminal-color-overrides'
+import { BUNDLED_TERMINAL_FONT_FAMILIES } from '../../../../../../shared/terminal/appearance/terminal-fonts'
 import {
   matchesSettingsSearch,
   normalizeSettingsSearchQuery,
@@ -96,10 +97,14 @@ export function TerminalAppearanceSection({
   const searchQuery = useAppStore((state) => state.settingsSearchQuery)
   const isSearching = normalizeSettingsSearchQuery(searchQuery).length > 0
   const [previewFontFamily, setPreviewFontFamily] = useState<string | null>(null)
+  const fontSuggestions = [
+    ...new Set([...BUNDLED_TERMINAL_FONT_FAMILIES, ...terminalFontSuggestions])
+  ]
   const showDesktopThemeImports = !isWebClientLocation()
   const darkThemeSearchEntries = getTerminalDarkThemeSearchEntries()
   const lightThemeSearchEntries = getTerminalLightThemeSearchEntries()
   const terminalTypographyEntries = getTerminalTypographySearchEntries()
+  const englishFontEntry = terminalTypographyEntries[1]
   const configImportEntries = getTerminalConfigImportSearchEntries()
   const themeCatalogSearchEntries = [
     ...getTerminalThemeTargetSearchEntries(),
@@ -233,23 +238,18 @@ export function TerminalAppearanceSection({
           />
 
           <SearchableSetting
-            title={t(
-              'auto.components.settings.TerminalAppearanceSection.a157b95a08',
-              'Font family'
-            )}
-            description={terminalTypographyEntries[1]?.description}
-            keywords={terminalTypographyEntries[1]?.keywords}
+            title={englishFontEntry.title}
+            description={englishFontEntry.description}
+            keywords={englishFontEntry.keywords}
             forceVisible={forceVisiblePrimary}
           >
             <SettingsRow
-              label={t(
-                'auto.components.settings.TerminalAppearanceSection.a157b95a08',
-                'Font family'
-              )}
+              label={englishFontEntry.title}
+              description={englishFontEntry.description}
               control={
                 <FontAutocomplete
                   value={settings.terminalFontFamily}
-                  suggestions={terminalFontSuggestions}
+                  suggestions={fontSuggestions}
                   onRequestSuggestions={onRequestFontSuggestions}
                   onChange={(value) => updateSettings({ terminalFontFamily: value })}
                   onPreviewFontFamily={setPreviewFontFamily}

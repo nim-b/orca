@@ -11936,7 +11936,6 @@
           "d9c0df9673": "Hauteur de ligne",
           "bb4ac88514": "Graisse de la police",
           "5ae74b7796": "Typographie du terminal",
-          "a157b95a08": "Famille de polices",
           "a14a427ae4": "Épaisseur de la ligne de séparation des volets.",
           "835aad4f9d": "Épaisseur du séparateur"
         },
@@ -13904,7 +13903,6 @@
             "20ce287cc6": "graisse",
             "98c18f2c77": "Contrôle la graisse de la police du texte du terminal.",
             "b0bb76ae6b": "police",
-            "0acdc17891": "Famille de polices du terminal par défaut pour les nouveaux volets et les mises à jour en direct.",
             "33031c1465": "taille du texte",
             "0fe0073f0c": "Taille de police du terminal par défaut pour les nouveaux volets et les mises à jour en direct.",
             "ask_before_closing_running_terminals_description": "Afficher une confirmation avant de fermer un terminal où tourne une commande ou un agent.",
@@ -13978,7 +13976,6 @@
             "1b00063795": "Demander avant de fermer les terminaux en cours d'exécution",
             "e4d3288a81": "Thème clair",
             "3fdccf0277": "Marge verticale",
-            "651c993c32": "Famille de polices",
             "64f6b4fdf6": "Le focus suit la souris",
             "781f49d942": "diviseur",
             "77d9f9cd55": "Contrôle la ligne de séparation entre volets en mode clair.",

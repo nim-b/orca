@@ -10,7 +10,7 @@ import {
   resolveEffectiveTerminalAppearance,
   terminalSettingsUnderForcedColors
 } from '@/lib/terminal/appearance/terminal-theme'
-import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
+import { buildDesktopTerminalFontFamily } from '@/lib/terminal/appearance/terminal-font-family'
 import { pluginFontFamilyWhenLoaded } from '@/store/plugins/appearance/plugin-fonts'
 import '@/lib/pane-manager/pane-layout/pane-tree-ops'
 import { safeFit, safeFitAndThen } from '@/lib/pane-manager/terminal-fit/pane-fit'
@@ -150,7 +150,9 @@ export function applyTerminalAppearance(
     const paneSize = getTerminalFontSizeOverride(pane.leafId)
     const metricOptions = {
       fontSize: paneSize ?? settings.terminalFontSize,
-      fontFamily: buildFontFamily(pluginFontFamilyWhenLoaded(settings.terminalFontFamily)),
+      fontFamily: buildDesktopTerminalFontFamily(
+        pluginFontFamilyWhenLoaded(settings.terminalFontFamily)
+      ),
       fontWeight: terminalFontWeights.fontWeight,
       fontWeightBold: terminalFontWeights.fontWeightBold,
       lineHeight: normalizeTerminalLineHeight(settings.terminalLineHeight)

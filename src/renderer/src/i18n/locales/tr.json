@@ -12154,7 +12154,6 @@
           "d9c0df9673": "Satır Yüksekliği",
           "bb4ac88514": "Yazı Tipi Kalınlığı",
           "5ae74b7796": "Terminal Tipografisi",
-          "a157b95a08": "Yazı Tipi Ailesi",
           "kitty_import": "Kitty’den içe aktar",
           "a14a427ae4": "Bölme ayırıcı çizgisinin kalınlığı.",
           "835aad4f9d": "Ayırıcı Kalınlığı"
@@ -14123,7 +14122,6 @@
             "20ce287cc6": "kalınlık",
             "98c18f2c77": "Terminal metninin yazı tipi kalınlığını kontrol eder.",
             "b0bb76ae6b": "yazı tipi",
-            "0acdc17891": "Yeni bölmeler ve canlı güncellemeler için varsayılan terminal yazı tipi ailesi.",
             "33031c1465": "metin boyutu",
             "0fe0073f0c": "Yeni bölmeler ve canlı güncellemeler için varsayılan terminal yazı tipi boyutu.",
             "ask_before_closing_running_terminals_description": "Çalışan bir komutu veya ajanı olan bir terminali kapatmadan önce onay gösterin.",
@@ -14195,7 +14193,6 @@
             "1b00063795": "Çalışan Terminalleri Kapatmadan Önce Sor",
             "e4d3288a81": "Açık Mod Teması",
             "3fdccf0277": "Dikey İç Boşluk",
-            "651c993c32": "Yazı Tipi Ailesi",
             "64f6b4fdf6": "Odak Fareyi İzler",
             "kitty_import": "Kitty’den içe aktar",
             "kitty_import_description": "Desteklenen ayarları kitty.conf dosyasından bir kez içe aktarır.",

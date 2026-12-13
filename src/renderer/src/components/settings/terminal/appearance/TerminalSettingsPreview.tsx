@@ -5,7 +5,7 @@ import { Moon, Sun } from 'lucide-react'
 import '@xterm/xterm/css/xterm.css'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { buildDefaultTerminalOptions } from '@/lib/pane-manager/pane-terminal-options'
-import { buildFontFamily } from '../../../../../../shared/styles/monospace-font-family'
+import { buildDesktopTerminalFontFamily } from '@/lib/terminal/appearance/terminal-font-family'
 import {
   pluginFontFamilyWhenLoaded,
   usePluginFontLoadKey
@@ -148,7 +148,7 @@ export function TerminalSettingsPreview({
       cursorStyle: settings.terminalCursorStyle,
       cursorBlink: settings.terminalCursorBlink,
       fontSize: settings.terminalFontSize,
-      fontFamily: buildFontFamily(pluginFontFamilyWhenLoaded(effectiveFontFamily)),
+      fontFamily: buildDesktopTerminalFontFamily(pluginFontFamilyWhenLoaded(effectiveFontFamily)),
       fontWeight: weights.fontWeight,
       fontWeightBold: weights.fontWeightBold,
       lineHeight: terminalLineHeight,
@@ -199,7 +199,9 @@ export function TerminalSettingsPreview({
       settings.terminalFontWeightBold
     )
     terminal.options.fontSize = settings.terminalFontSize
-    terminal.options.fontFamily = buildFontFamily(pluginFontFamilyWhenLoaded(effectiveFontFamily))
+    terminal.options.fontFamily = buildDesktopTerminalFontFamily(
+      pluginFontFamilyWhenLoaded(effectiveFontFamily)
+    )
     terminal.options.fontWeight = weights.fontWeight
     terminal.options.fontWeightBold = weights.fontWeightBold
     terminal.options.lineHeight = terminalLineHeight
