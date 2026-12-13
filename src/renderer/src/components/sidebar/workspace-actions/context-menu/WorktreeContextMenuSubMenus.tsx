@@ -142,7 +142,9 @@ export function WorktreeProjectGroupSubMenu({ model }: { model: WorktreeContextM
                   textValue={group.name}
                   disabled={isDeleting || repo.projectGroupId === group.id}
                 >
-                  <span className="max-w-48 truncate">{group.name}</span>
+                  <span dir="auto" className="max-w-48 truncate">
+                    {group.name}
+                  </span>
                 </DropdownMenuRadioItem>
               ))}
             </DropdownMenuRadioGroup>

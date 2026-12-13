@@ -235,6 +235,7 @@ export function FileExplorerRow({
             </>
           )}
           <span
+            dir="auto"
             className={cn(
               'truncate',
               isSelected && !nodeStatus && !isIgnored && 'text-accent-foreground',

@@ -1,4 +1,4 @@
-import { editorTabWorkspace } from '@/store/slices/editor/tabs/workspace-editor-files'
+import { useEditorFileTabLabel } from './use-editor-file-tab-label'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
@@ -6,7 +6,6 @@ import { useSortable } from '@dnd-kit/sortable'
 import { TabRenameInput } from '../strip/TabRenameInput'
 import { TabHoverCard } from '../strip/TabHoverCard'
 import { basename } from '@/lib/path'
-import { getEditorDisplayLabel } from '@/components/editor/panel/header/editor-labels'
 import { renameFileOnDisk } from '@/lib/editor/file-operations/rename-file'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { detectLanguage } from '../../../../../shared/editor-language/editor-language-detect'
@@ -55,11 +54,6 @@ export default function EditorFileTab({
   dropIndicator
 }: EditorFileTabProps): React.JSX.Element {
   const t = useTranslate()
-  const placedElsewhere = useAppStore((state) =>
-    file.tabId
-      ? editorTabWorkspace(state.unifiedTabsByWorktree, file.tabId) !== file.worktreeId
-      : false
-  )
   const worktree = useWorktreeById(file.worktreeId, getOpenFileExecutionHostId(file))
   const repo = useAppStore((state) =>
     worktree ? resolveReviewRepository(state.repos, worktree) : null
@@ -71,6 +65,7 @@ export default function EditorFileTab({
     file,
     customEditorIconUrl: customEditor?.iconUrl
   }
+  const tabLabel = useEditorFileTabLabel(file, repo?.displayName, t)
   // Keep dragged tabs anchored; only the insertion bar moves.
   const { attributes, listeners, setNodeRef } = useSortable({
     // Split copies share a file entity; unified tab IDs keep each copy independently draggable.
@@ -252,6 +247,7 @@ export default function EditorFileTab({
         {isRenaming ? (
           <TabRenameInput
             ref={setRenameInputElement}
+            dir="auto"
             aria-label={t(
               'auto.components.tab.bar.EditorFileTab.3da7445c84',
               'Rename file {{value0}}',
@@ -282,6 +278,7 @@ export default function EditorFileTab({
           />
         ) : (
           <span
+            dir="auto"
             className={`${TAB_LABEL_WIDTH_CLASSES}${isPreviewTab ? ' italic' : ''}${isMissingFileMutation ? ' line-through' : ''}`}
             style={tabStatusStyle}
             onDoubleClick={(e) => {
@@ -298,8 +295,7 @@ export default function EditorFileTab({
               openRenameInput()
             }}
           >
-            {getEditorDisplayLabel(file, undefined, t)}
-            {placedElsewhere && repo ? ` · ${repo.displayName}` : ''}
+            {tabLabel}
           </span>
         )}
         {isMissingFileMutation && !isRenaming && (
@@ -339,7 +335,7 @@ export default function EditorFileTab({
             tabRoot
           ) : (
             <TabHoverCard
-              title={`${getEditorDisplayLabel(file, undefined, t)}${placedElsewhere && repo ? ` · ${repo.displayName}` : ''}`}
+              title={tabLabel}
               programName={customEditor?.title ?? t('tabHoverCard.editor', 'Editor')}
               icon={
                 <EditorFileTabIcon

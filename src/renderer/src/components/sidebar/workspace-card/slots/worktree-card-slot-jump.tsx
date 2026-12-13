@@ -97,12 +97,17 @@ function SlotTargetMenuItem({
           <SlotKindGlyph kind={target.kind} />
         </span>
         {target.agentType ? <AgentTypeIcon agentType={target.agentType} size={12} /> : <span />}
-        <span className="truncate">{targetText(target)}</span>
+        <span dir="auto" className="truncate">
+          {targetText(target)}
+        </span>
         <span className="text-3xs text-muted-foreground tabular-nums">
           {target.at === null ? '' : formatUiShortTimeAgo(target.at, intlLocale, now)}
         </span>
         {workspaceName ? (
-          <span className="col-start-3 col-end-5 truncate text-2xs text-muted-foreground">
+          <span
+            dir="auto"
+            className="col-start-3 col-end-5 truncate text-2xs text-muted-foreground"
+          >
             {workspaceName}
           </span>
         ) : null}

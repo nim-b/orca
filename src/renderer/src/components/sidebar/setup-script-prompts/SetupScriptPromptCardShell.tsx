@@ -72,7 +72,9 @@ export function SetupScriptPromptCardShell({
 
         <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           <RepoBadgeMark color={repoBadgeColor} />
-          <span className="truncate font-medium text-foreground">{repoDisplayName}</span>
+          <span dir="auto" className="truncate font-medium text-foreground">
+            {repoDisplayName}
+          </span>
         </p>
 
         <p className="mt-1 text-xs leading-snug text-muted-foreground">

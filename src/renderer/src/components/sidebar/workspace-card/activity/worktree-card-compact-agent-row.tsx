@@ -223,14 +223,15 @@ export const CompactAgentRow = React.memo(function CompactAgentRow({
     ) : null
   const line = (
     <span
+      dir="auto"
       className={cn('min-w-0 flex-1 truncate', modelChip && AGENT_ROW_TITLE_BESIDE_MODEL_CHIP)}
       title={sendTargetDisabledReason ? undefined : rowTitle}
     >
       <span className={leadClassName}>{shownNode(leadingText)}</span>
       {trailingText && (
         <span className={highlighted ? 'text-foreground/80' : 'text-muted-foreground'}>
-          {' '}
-          - {shownNode(trailingText)}
+          {' - '}
+          <bdi>{shownNode(trailingText)}</bdi>
         </span>
       )}
     </span>

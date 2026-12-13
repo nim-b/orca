@@ -169,7 +169,9 @@ export default function BrowserTab({
     >
       {/* Keep browser identity distinct on inactive tabs too; muted icons look disabled. */}
       <TabLeadingIcon spec={leadingIcon} isActive={isActive} />
-      <span className={`${TAB_LABEL_WIDTH_CLASSES} mr-1`}>{tabLabel}</span>
+      <span dir="auto" className={`${TAB_LABEL_WIDTH_CLASSES} mr-1`}>
+        {tabLabel}
+      </span>
       {hasPendingPrompt && (
         <span
           data-browser-tab-prompt-badge=""

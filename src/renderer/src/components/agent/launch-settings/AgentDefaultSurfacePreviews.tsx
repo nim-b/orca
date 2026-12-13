@@ -14,7 +14,7 @@ import { composeActiveTerminalTheme } from '@/components/terminal-pane/appearanc
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
-import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
+import { buildDesktopTerminalFontFamily } from '@/lib/terminal/appearance/terminal-font-family'
 import {
   resolveEffectiveTerminalAppearance,
   terminalSettingsUnderForcedColors
@@ -208,7 +208,7 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
         style={{
           background: theme?.background ?? '#23262b',
           color: foreground,
-          fontFamily: buildFontFamily(settings.terminalFontFamily)
+          fontFamily: buildDesktopTerminalFontFamily(settings.terminalFontFamily)
         }}
       >
         <div className="flex items-center gap-2.5">

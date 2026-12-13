@@ -284,6 +284,7 @@ function HiddenWorktreeRow({
         >
           <span role="gridcell" className="flex min-w-0 flex-1 items-center gap-3">
             <span
+              dir="auto"
               className={
                 detail
                   ? 'w-[44%] shrink-0 truncate text-[13px]'

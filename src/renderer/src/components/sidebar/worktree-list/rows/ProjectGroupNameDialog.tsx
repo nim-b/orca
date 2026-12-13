@@ -104,6 +104,7 @@ export function ProjectGroupNameDialog({
             <Input
               id={inputId}
               ref={inputRef}
+              dir="auto"
               value={name}
               onChange={(event) => setName(event.target.value)}
               className="h-8 text-xs"

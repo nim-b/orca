@@ -41,6 +41,7 @@ export function WorktreeDisplayNameField({
         <Input
           id={inputId}
           ref={inputRef}
+          dir="auto"
           value={value}
           onChange={(event) =>
             emojiInput.handleValueChange(event.target.value, event.target.selectionStart)

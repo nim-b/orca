@@ -52,12 +52,12 @@ export const AgentChildRowContent = React.memo(function AgentChildRowContent({
         className={cn('min-w-0 flex-1 truncate', lineClassName)}
         title={lineTitle ? `${lead}${trail ? `${separator}${trail}` : ''}` : undefined}
       >
-        <span className={leadClassName}>{lead}</span>
+        <bdi className={leadClassName}>{lead}</bdi>
         {badge}
         {trail ? (
           <span className={trailClassName}>
             {separator}
-            {trail}
+            <bdi>{trail}</bdi>
           </span>
         ) : null}
       </span>

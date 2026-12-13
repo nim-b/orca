@@ -103,11 +103,14 @@ const HiddenProjectsSectionSurface = React.memo(function HiddenProjectsSectionSu
                 className="group/hidden-project flex h-7 min-w-0 items-center gap-1.5 rounded-md pl-1.5 pr-0.5 transition-colors hover:bg-worktree-sidebar-accent focus-within:bg-worktree-sidebar-accent"
               >
                 <RepoMark repo={repo} size="md" />
-                <span className="min-w-0 flex-1 truncate text-[13px] leading-4">
+                <span dir="auto" className="min-w-0 flex-1 truncate text-[13px] leading-4">
                   {repo.displayName}
                 </span>
                 {hostLabel ? (
-                  <span className="min-w-0 max-w-[40%] shrink truncate text-[10px] leading-none text-muted-foreground">
+                  <span
+                    dir="auto"
+                    className="min-w-0 max-w-[40%] shrink truncate text-[10px] leading-none text-muted-foreground"
+                  >
                     {hostLabel}
                   </span>
                 ) : null}

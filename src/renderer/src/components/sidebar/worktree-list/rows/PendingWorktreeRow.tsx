@@ -31,7 +31,9 @@ function HostCreationRow({ repoName }: { repoName: string | null }): React.JSX.E
         <span className="block truncate text-[13px] font-medium text-sidebar-foreground">
           {t('auto.components.sidebar.PendingWorktreeRow.creatingWorkspace', 'Creating workspace…')}
         </span>
-        <span className="block truncate text-[11px] text-muted-foreground">{repoName}</span>
+        <span dir="auto" className="block truncate text-[11px] text-muted-foreground">
+          {repoName}
+        </span>
       </span>
     </div>
   )
@@ -80,7 +82,10 @@ export function PendingWorktreeRow({
           )}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-medium text-sidebar-foreground">
+          <span
+            dir="auto"
+            className="block truncate text-[13px] font-medium text-sidebar-foreground"
+          >
             {entry.request.displayName || entry.request.name}
           </span>
           <span

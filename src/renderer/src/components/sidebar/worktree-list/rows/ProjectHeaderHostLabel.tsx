@@ -23,7 +23,9 @@ export function ProjectHeaderHostLabel({
   return (
     <span className="flex min-w-0 max-w-1/2 shrink-0 items-center gap-1 text-xs font-normal leading-4 text-muted-foreground">
       <HostRowIcon hostId={context.hostId} className="size-3.5 shrink-0" />
-      <span className="truncate">{context.label}</span>
+      <span dir="auto" className="truncate">
+        {context.label}
+      </span>
     </span>
   )
 }
@@ -92,8 +94,10 @@ function ProjectHeaderIdentityTooltip({
         sideOffset={8}
         className="max-w-80 whitespace-normal break-words text-left"
       >
-        {label} — {wslDistro ? wslHostRunsOnLabel(wslDistro, t) : context.label}
-        {context.detail !== context.label ? <div>{context.detail}</div> : null}
+        <bdi>{label}</bdi>
+        {' — '}
+        <bdi>{wslDistro ? wslHostRunsOnLabel(wslDistro, t) : context.label}</bdi>
+        {context.detail !== context.label ? <div dir="auto">{context.detail}</div> : null}
       </TooltipContent>
     </Tooltip>
   )

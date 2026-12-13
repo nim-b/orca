@@ -246,6 +246,7 @@ export default function SortableTab({
       {isEditing ? (
         <TabRenameInput
           ref={setRenameInputElement}
+          dir="auto"
           value={renameValue}
           aria-label={t('auto.components.tab.bar.SortableTab.ab19f603eb', 'Rename tab {{value0}}', {
             value0: tabTitle
@@ -265,7 +266,10 @@ export default function SortableTab({
           onAuxClick={(event) => event.stopPropagation()}
         />
       ) : (
-        <span className={`${TAB_LABEL_WIDTH_CLASSES} mr-1 ${isBotHome ? 'font-semibold' : ''}`}>
+        <span
+          dir={fork ? undefined : 'auto'}
+          className={`${TAB_LABEL_WIDTH_CLASSES} mr-1 ${isBotHome ? 'font-semibold' : ''}`}
+        >
           {titleNode}
         </span>
       )}

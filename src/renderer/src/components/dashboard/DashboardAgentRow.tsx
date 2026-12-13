@@ -243,8 +243,9 @@ const DashboardAgentRow = React.memo(function DashboardAgentRow({
   // Why: interpolate-size:allow-keywords is the only way to animate height to/from auto without measuring in JS; falls back to an instant swap where unsupported.
   const label = (
     <span
+      dir="auto"
       className={cn(
-        'block min-w-0 flex-1 overflow-hidden text-[11px] leading-snug',
+        'block min-w-0 flex-1 overflow-hidden text-left text-[11px] leading-snug',
         showModel && model && AGENT_ROW_TITLE_BESIDE_MODEL_CHIP,
         'transition-[height] duration-200 ease-out [interpolate-size:allow-keywords]',
         expanded ? 'h-auto whitespace-pre-wrap break-words' : 'h-[1lh] truncate',

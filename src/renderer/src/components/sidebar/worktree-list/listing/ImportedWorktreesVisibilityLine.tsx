@@ -254,7 +254,7 @@ export default function ImportedWorktreesVisibilityLine({
                       key={getWorktreeKey(worktree, index, 'preview')}
                       className="min-h-6 min-w-0 py-0.5 pl-0"
                     >
-                      <span className="block min-w-0 truncate font-medium">
+                      <span dir="auto" className="block min-w-0 truncate font-medium">
                         {worktree.displayName}
                       </span>
                     </li>
