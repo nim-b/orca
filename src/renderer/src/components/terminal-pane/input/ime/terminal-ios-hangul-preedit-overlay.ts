@@ -1,4 +1,5 @@
 import type { Terminal } from '@xterm/xterm'
+import { terminalBidiGeometry } from '../../../../../../shared/terminal/bidi/terminal-bidi-addon'
 
 // iPad hardware Hangul fires no composition events, so render the held syllable through xterm’s view using public screen bounds rather than private dimensions.
 
@@ -29,7 +30,11 @@ export function createTerminalIosHangulPreeditRenderer(terminal: Terminal): (tex
       return
     }
     const buffer = terminal.buffer.active
-    const left = Math.min(buffer.cursorX, terminal.cols - 1) * cellWidth
+    const column = Math.min(buffer.cursorX, terminal.cols - 1)
+    const visual =
+      terminalBidiGeometry(terminal)?.logicalToVisual(buffer.baseY + buffer.cursorY, column) ??
+      column
+    const left = visual * cellWidth
     view.style.left = `${left}px`
     view.style.top = `${buffer.cursorY * cellHeight}px`
     view.style.height = `${cellHeight}px`
