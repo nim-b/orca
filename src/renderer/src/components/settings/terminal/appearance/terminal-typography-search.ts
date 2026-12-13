@@ -19,10 +19,13 @@ const getTerminalTypographySearchEntryCatalog = createLocalizedCatalog(() => [
     ]
   },
   {
-    title: translate('auto.components.settings.terminal.search.651c993c32', 'Font family'),
+    title: translate(
+      'auto.components.settings.terminal.search.englishFontFamily',
+      'English font family'
+    ),
     description: translate(
-      'auto.components.settings.terminal.search.0acdc17891',
-      'Default terminal font family for new panes and live updates.'
+      'auto.components.settings.terminal.search.englishFontFamilyDescription',
+      'Persian text always uses Vazir Code.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.terminal.search.f66a7cf715', 'terminal'),
