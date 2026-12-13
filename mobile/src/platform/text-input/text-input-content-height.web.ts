@@ -36,6 +36,12 @@ export function copyTextInputStyles(
         ? unzoom(computed[property], zoom)
         : computed[property]
   }
+  if (computed.unicodeBidi === 'plaintext') {
+    copy.dir = source.dir
+    copy.style.direction = source.dir === 'auto' ? '' : computed.direction
+    copy.style.unicodeBidi = computed.unicodeBidi
+    copy.style.textAlign = computed.textAlign
+  }
   copy.style.width = `${fixedWidth ?? source.clientWidth}px`
 }
 

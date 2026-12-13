@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { spacing } from '../../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../../theme/themed-styles'
 import {
@@ -18,6 +19,12 @@ export const COMPOSER_BOX_EDGE = 1
 export const COMPOSER_PILL_GAP = COMPOSER_PILL_INSET
 // The field's 2 pt text inset sits inside this, so its line centres on the 38 pt row.
 const PILL_FIELD_TOP = COMPOSER_PILL_GAP + (COMPOSER_CONTROL_SIZE - COMPOSER_LINE_HEIGHT) / 2 - 2
+
+// React Native Web supplies dir="auto". Plaintext also resolves each hard-broken paragraph.
+export const mobileNativeChatComposerParagraphStyle =
+  Platform.OS === 'web'
+    ? ({ textAlign: 'start', unicodeBidi: 'plaintext' } as const)
+    : ({ textAlign: 'auto', writingDirection: 'auto', textAlignVertical: 'top' } as const)
 
 export const mobileNativeChatComposerStylesSheet = themedStyleSheet((colors, scheme) => ({
   composerInset: {

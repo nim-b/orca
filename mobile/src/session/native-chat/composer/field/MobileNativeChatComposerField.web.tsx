@@ -22,6 +22,7 @@ import { mobileNativeChatComposerFieldKeyAction } from './mobile-native-chat-com
 import { useThemedStyles } from '../../../../theme/themed-styles'
 import type { MobilePalette } from '../../../../theme/mobile-theme'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
+import { mobileNativeChatComposerParagraphStyle } from './mobile-native-chat-composer-styles'
 
 // Share of the space above the keyboard the field may grow into before it scrolls.
 const MAX_HEIGHT_SHARE = 0.35
@@ -151,7 +152,12 @@ export function MobileNativeChatComposerField({
       <TextInput
         ref={input}
         value={value}
-        style={[composerInputStyles.messageText, sizing, copied ? clearText(colors).field : null]}
+        style={[
+          composerInputStyles.messageText,
+          mobileNativeChatComposerParagraphStyle,
+          sizing,
+          copied ? clearText(colors).field : null
+        ]}
         onScroll={skillToken ? (event) => setScrollTop(scrollTopOf(event)) : undefined}
         placeholder={dictationPreview ? undefined : placeholder}
         {...props}
