@@ -2184,10 +2184,58 @@ index b773391f9645e157801aa6d6b1c10a08972fc5f3..f6852e5bdde5b91f1470a1c2a58bcde3
      this._length -= count;
      this.onTrimEmitter.fire(count);
 diff --git a/src/common/InputHandler.ts b/src/common/InputHandler.ts
-index 30657812f49d3dd2ec706b5e0084788afa968168..a71b12e37ee7aee974337bdfd02f5b1a4be1fe35 100644
+index 30657812f49d3dd2ec706b5e0084788afa968168..8e657de6c6b1fc7272d585f093d37ec0cae6da33 100644
 --- a/src/common/InputHandler.ts
 +++ b/src/common/InputHandler.ts
-@@ -2469,6 +2469,7 @@ export class InputHandler extends Disposable implements IInputHandler {
+@@ -111,6 +111,10 @@ export class InputHandler extends Disposable implements IInputHandler {
+   private _eraseAttrDataInternal: IAttributeData = DEFAULT_ATTR_DATA.clone();
+ 
+   private _activeBuffer: IBuffer;
++  // Orca's opt-in renderer preserves leading zero-width prefixes without consuming a column.
++  public experimentalBidi: boolean = false;
++  private readonly _bidiPrefixCell = new CellData();
++
+ 
+   private readonly _onRequestBell = this._register(new Emitter<void>());
+   public readonly onRequestBell = this._onRequestBell.event;
+@@ -564,6 +568,20 @@ export class InputHandler extends Disposable implements IInputHandler {
+       const oldWidth = shouldJoin ? UnicodeService.extractWidth(precedingJoinState) : 0;
+       precedingJoinState = currentInfo;
+ 
++      if (this.experimentalBidi && this._unicodeService.wcwidth(code) === 0 && (!shouldJoin || !this._activeBuffer.x)) {
++        const column = Math.min(this._activeBuffer.x, cols - 1);
++        if (bufferRow.getWidth(column) === 0 && bufferRow.hasContent(column)) {
++          bufferRow.addCodepointToCell(column, code, 0);
++        } else {
++          bufferRow.setCellFromCodepoint(column, code, 0, curAttr);
++        }
++        precedingJoinState = 0;
++        if (screenReaderMode) {
++          this._onA11yChar.fire(stringFromCodePoint(code));
++        }
++        continue;
++      }
++
+       if (screenReaderMode) {
+         this._onA11yChar.fire(stringFromCodePoint(code));
+       }
+@@ -649,7 +667,15 @@ export class InputHandler extends Disposable implements IInputHandler {
+       }
+ 
+       // write current char to buffer and advance cursor
++      const prefix = this.experimentalBidi && bufferRow.getWidth(this._activeBuffer.x) === 0
++        ? bufferRow.getString(this._activeBuffer.x) : '';
+       bufferRow.setCellFromCodepoint(this._activeBuffer.x++, code, chWidth, curAttr);
++      if (prefix) {
++        const cell = bufferRow.loadCell(this._activeBuffer.x - 1, this._bidiPrefixCell);
++        cell.combinedData = prefix + stringFromCodePoint(code);
++        cell.content = (cell.content & ~Content.CODEPOINT_MASK) | Content.IS_COMBINED_MASK;
++        bufferRow.setCell(this._activeBuffer.x - 1, cell);
++      }
+ 
+       // fullwidth char - also set next cell to placeholder stub and advance cursor
+       // for graphemes bigger than fullwidth we can simply loop to zero
+@@ -2469,6 +2495,7 @@ export class InputHandler extends Disposable implements IInputHandler {
        case 58:
          attr.extended = attr.extended.clone();
          attr.extended.underlineColor = this._updateAttrColor(attr.extended.underlineColor, accu[1], accu[3], accu[4], accu[5]);

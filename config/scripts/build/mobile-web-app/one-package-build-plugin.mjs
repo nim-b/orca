@@ -81,6 +81,12 @@ const PACKAGE_BUILD_REDIRECTS = [
     to: '@noble/hashes/esm/utils.js'
   },
   {
+    // The shared terminal and mobile Markdown both use the app's pinned bidi-js installation.
+    from: 'bidi-js',
+    to: 'bidi-js',
+    resolveDir: mobileDir
+  },
+  {
     // react-native-web pins an older color parser than expo-router's; every importer takes expo-router's,
     // the one react-native ships to the phone app, so both parse a color alike.
     from: '@react-native/normalize-colors',
@@ -140,7 +146,7 @@ export const packageBuildPlugin = {
       const { path, namespace, sideEffects, errors } = await build.resolve(redirect.to, {
         kind: args.kind,
         importer: args.importer,
-        resolveDir: via ? via.resolveDir : args.resolveDir,
+        resolveDir: via?.resolveDir ?? redirect.resolveDir ?? args.resolveDir,
         pluginData: { [PACKAGE_BUILD_PLUGIN_NAME]: true }
       })
       // An upgrade that moves the target fails the build instead of shipping both copies again.
