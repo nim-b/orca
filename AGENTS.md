@@ -58,9 +58,10 @@ If changing code around `git`, `gh`, source-control, or review behavior read [`d
 
 ## Bidirectional text
 
-- Keep terminal output and selections in logical order. Keep synchronized output frozen during selection redraws. Paint every text fragment at its owning cell's column, including split and wide glyphs. Check wide-cell edits, scrollback trimming and writes while detached. Load fallback fonts before measuring glyphs in drag tests. Keep desktop and mobile xterm patches in sync. See [BiDi invariants](docs/reference/experimental-terminal-bidi.md).
+- Keep terminal output and selections in logical order. Keep synchronized output frozen during selection redraws. Paint every text fragment at its owning cell's column, including split and wide glyphs. Check wide-cell edits, scrollback trimming and writes while detached. Load fallback fonts before measuring glyphs in drag tests. Keep desktop and mobile on the same xterm fork tarball. See [BiDi invariants](docs/reference/experimental-terminal-bidi.md).
 
 ## Maintaining the BiDi fork
 
+- Develop xterm in the fork `nim-b/xterm.js` (clone `~/orca/xterm.js`, branch `orca/<xterm version>`), never in pnpm patches. Orca installs its release tarball in root and mobile. The core patch files in `config/patches/` are a frozen legacy snapshot: do not edit, regenerate or re-register them. See [fork workflow](docs/reference/experimental-terminal-bidi.md#xterm-fork).
 - Keep the upstream PR small. On every release update, fetch upstream and rebase the logical BiDi commits onto the selected release in an isolated worktree. Preserve the original tip and leave `bidi` unchanged until merge approval.
 - Compare `git diff --shortstat` for each tip against its own upstream base. Reassess every commit, drop fixes now upstream, reuse upstream helpers and remove unrelated churn. Preserve behavior, necessary tests and generated patch consistency. Report before/after counts and explain any growth or why no further reduction is safe.
