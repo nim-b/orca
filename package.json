@@ -309,7 +309,7 @@
     "@xterm/addon-web-links": "0.13.0-beta.334",
     "@xterm/addon-webgl": "0.20.0-beta.333",
     "@xterm/headless": "6.1.0-beta.338",
-    "@xterm/xterm": "6.1.0-beta.340",
+    "@xterm/xterm": "https://github.com/nim-b/xterm.js/releases/download/orca-6.1.0-beta.340-1/xterm-xterm-6.1.0-beta.340.tgz",
     "agent-browser": "0.43.0",
     "bidi-js": "1.1.0",
     "bun": "1.4.4",

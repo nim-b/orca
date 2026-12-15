@@ -21,6 +21,8 @@
       "name": "@xterm/xterm",
       "version": "6.1.0-beta.340",
       "packageDir": ".",
+      "legacy": true,
+      "$note": "Legacy, frozen: installs use the fork tarball (github.com/nim-b/xterm.js, branch orca/6.1.0-beta.340). xterm core changes go to the fork, never into this patch. See docs/reference/experimental-terminal-bidi.md.",
       "versionStampFile": "src/common/Version.ts",
       "sourcePatch": "config/patches/xterm-src/@xterm__xterm@6.1.0-beta.340.src.patch",
       "patch": "config/patches/@xterm__xterm@6.1.0-beta.340.patch",
