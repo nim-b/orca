@@ -65,7 +65,7 @@ At eight columns, print `سلام abc 123 xyz`: its Latin-only continuation must
 - **Cursor ownership.** On projected rows the overlay draws the cursor at its visual column. The native cursor is hidden during xterm’s draw so its block background cannot leave a line at the logical column.
 - **Scroll and resize.** Scrolling reuses measured rows that remain in the viewport. After a resize or reflow, the overlay attaches the new rows together and measures their glyph bounds before applying horizontal scaling.
 - **WebGL glyph draw-list suppression.** Row masks alone cannot prevent native glyph bearings/descenders from escaping the projected row. For the pinned xterm/WebGL versions below, `terminal-bidi-core-hooks.ts` wraps the private `_glyphRenderer.value.render(model)` seam, validates `model.lineLengths` as `Uint32Array`, temporarily sets participating viewport-row lengths to zero, and restores them in `finally`. Native glyphs are therefore omitted before draw-list construction, without mutating buffer cells or atlas state; the shaped overlay and background/selection masks remain. Hooks are refreshed for replacement renderers/glyph renderers and restored on disposal. Incompatible private shapes fail explicitly. This is a pinned implementation contract, not a public xterm API or broader compatibility claim.
-- **Leading zero-width fix.** An experiment-gated `InputHandler.experimentalBidi` core patch retains leading zero-width prefixes at the current column without advancing, then prepends them to the next logical cell. Existing parser semantics remain unchanged when disabled. This is not an output sanitizer.
+- **Leading zero-width fix.** An experiment-gated `InputHandler.experimentalBidi` change in the xterm fork retains leading zero-width prefixes at the current column without advancing, then prepends them to the next logical cell. Existing parser semantics remain unchanged when disabled. This is not an output sanitizer.
 
 ## Dependencies / regeneration
 
@@ -75,18 +75,48 @@ At eight columns, print `سلام abc 123 xyz`: its Latin-only continuation must
 - **Licensing.** The MIT notice is in `resources/licenses/bidi-js/LICENSE-MIT` and is also embedded in the generated mobile document, where legal comments are stripped.
 - **Dependency review.** The single declared dependency is `require-from-string@2.0.2`. The browser distribution is self-contained. Review Unicode conformance and maintenance before promotion.
 
-The core source patch lives in `config/patches/xterm-src/`. Both workspaces register the same generated xterm core patch in `config/patches/`. Mobile keeps its WebGL patch in `mobile/patches/`. The addon imports xterm only as types, avoiding a second runtime engine. Mobile document build and Metro resolve the shared source’s `bidi-js` from mobile’s dependencies.
+### Xterm fork
+
+Xterm core development happens in the fork [`nim-b/xterm.js`](https://github.com/nim-b/xterm.js), not in pnpm patches. Its branch `orca/<xterm version>` starts at the upstream commit pinned in `config/patches/xterm-upstream.json`. The first commit is Orca's core source patch, verbatim; fork-only changes such as the leading zero-width fix follow as separate small commits. The local clone is `~/orca/xterm.js`.
+
+Root and mobile `package.json` both point `@xterm/xterm` at the same release tarball and both lockfiles pin its integrity. The tarball keeps the upstream package name and version, so addon peer ranges still resolve. The addon imports xterm only as types, avoiding a second runtime engine. Mobile document build and Metro resolve the shared source’s `bidi-js` from mobile’s dependencies.
+
+The core patch and source patch in `config/patches/` are a frozen legacy snapshot, unregistered in both workspaces. Do not edit, regenerate or re-register them. Headless and addon packages carry no BiDi code and keep upstream Orca's pnpm patches; mobile keeps its own WebGL patch in `mobile/patches/`.
+
+To change xterm, commit to the fork branch, then build and release from a clean clone:
 
 ```sh
-# Authoritative patch regeneration, pinned upstream/toolchain required:
-node config/scripts/terminal-dependencies/xterm-patches/regenerate-xterm-patches.mjs --write
-# Mobile generated artifacts (ignored by git):
+cd ~/orca/xterm.js
+version=6.1.0-beta.340
+build=2 # next unused number for this version
+out=$(mktemp -d)
+git switch "orca/$version" && test -z "$(git status --porcelain)" || exit 1
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PUPPETEER_SKIP_DOWNLOAD=1 npm ci
+# Same stamps upstream's publish step applies; never commit them.
+sed -i '' "s/XTERM_VERSION = '[^']*'/XTERM_VERSION = '$version'/" src/common/Version.ts
+npm pkg set version="$version" commit="$(git rev-parse HEAD)"
+rm -rf lib out out-esbuild && npm run package
+npm pack --ignore-scripts --pack-destination "$out"
+git checkout -- package.json src/common/Version.ts
+
+export GH_TOKEN=$(gh auth token --user nim-b)
+git tag "orca-$version-$build"
+git -c credential.helper= -c credential.helper='!gh auth git-credential' \
+  push origin "orca/$version" "orca-$version-$build"
+gh release create "orca-$version-$build" "$out/xterm-xterm-$version.tgz" \
+  --repo nim-b/xterm.js --verify-tag --latest=false \
+  --title "@xterm/xterm $version for Orca (build $build)" --notes "Built from $(git rev-parse HEAD)."
+```
+
+Then set the new tarball URL in root and mobile `package.json`, run `pnpm install` in both, and rebuild the ignored mobile artifacts:
+
+```sh
 cd mobile
 node scripts/build-terminal-webview-engine.mjs
 node scripts/build-terminal-document-script.mjs
 ```
 
-When the core patch changes, update both the desktop and mobile lockfiles. Do not hand-edit minified bundles. BSD `patch` corrupted long package lines during the isolated reproduction. Use pnpm’s patch mechanism or `git apply` in an isolated package copy. These commands generate checkout-local artifacts.
+When an Orca release bumps the xterm pins or changes its core source patch, create `orca/<new version>` from the new pinned commit, apply the release's source patch as the first commit and cherry-pick the fork-only commits. Use the pinned toolchain; a dev `npm run setup` pass de-minifies `lib/*.mjs`. Do not hand-edit minified bundles.
 
 ## Unsupported / unverified
 
