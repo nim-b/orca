@@ -26,11 +26,11 @@ Desktop panes, standalone/dashboard terminals and mobile `document/engine/termin
 
 ## Desktop terminal fonts
 
-Persian and other Arabic-script text, including Persian digits, use the bundled Vazir Code face wherever it has glyphs. This applies with any selected English font.
+Persian and other Arabic-script text, including Persian digits, use a bundled face wherever it has glyphs. **Settings → Appearance → Terminal typography → Persian font family** selects it: monospaced **Vazir Code** (the default) or proportional **Vazirmatn**, **Vazirmatn Soft** or **Arad**. This applies with any selected English font. Each choice is a `unicode-range` face named `Orca <family> Arabic` in `main.css`.
 
-**Settings → Appearance → Terminal typography → English font family** controls Latin text and ASCII digits. Existing font choices carry over to this setting. The bundled choices include monospaced **Vazir Code** and proportional **Vazirmatn**, which supports variable font weights.
+**English font family** in the same group controls Latin text and ASCII digits. Existing font choices carry over to this setting. The four bundled families are also offered there; the proportional ones support variable font weights.
 
-The bundled faces are from [Vazir Code v1.1.2](https://github.com/rastikerdar/vazir-code-font/releases/tag/v1.1.2) and [Vazirmatn v33.003](https://github.com/rastikerdar/vazirmatn/releases/tag/v33.003). Their license files are in `resources/licenses/`.
+The bundled faces are from [Vazir Code v1.1.2](https://github.com/rastikerdar/vazir-code-font/releases/tag/v1.1.2), [Vazirmatn v33.003](https://github.com/rastikerdar/vazirmatn/releases/tag/v33.003), [Vazirmatn Soft v1.1.2](https://github.com/truthofmatthew/vazirmatn-soft/releases/tag/v1.1.2) and [Arad 2.5.1](https://github.com/MohamadDarvishi/Arad/releases/tag/2.5.1) (the for-terminal variable build). Their license files are in `resources/licenses/`.
 
 ## Original failing case
 

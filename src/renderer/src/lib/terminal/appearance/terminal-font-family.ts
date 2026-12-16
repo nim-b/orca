@@ -1,8 +1,22 @@
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
+import {
+  BUNDLED_TERMINAL_FONT_FAMILIES,
+  resolveTerminalPersianFontFamily
+} from '../../../../../shared/terminal/appearance/terminal-fonts'
 
-export const BUNDLED_ARABIC_TERMINAL_FONT_FAMILY = 'Orca Vazir Code Arabic'
+// Must match the unicode-range @font-face names in main.css.
+function arabicTerminalFontFamily(family: string): string {
+  return `Orca ${family} Arabic`
+}
 
-export function buildDesktopTerminalFontFamily(fontFamily: string): string {
+export const BUNDLED_ARABIC_TERMINAL_FONT_FAMILIES =
+  BUNDLED_TERMINAL_FONT_FAMILIES.map(arabicTerminalFontFamily)
+
+export function buildDesktopTerminalFontFamily(
+  fontFamily: string,
+  persianFontFamily?: unknown
+): string {
+  const arabic = arabicTerminalFontFamily(resolveTerminalPersianFontFamily(persianFontFamily))
   // The bundled face's CSS unicode-range leaves Latin and ASCII in the selected stack.
-  return `"${BUNDLED_ARABIC_TERMINAL_FONT_FAMILY}", ${buildFontFamily(fontFamily)}`
+  return `"${arabic}", ${buildFontFamily(fontFamily)}`
 }

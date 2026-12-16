@@ -157,7 +157,10 @@ export function TerminalSettingsPreview({
       cursorStyle: settings.terminalCursorStyle,
       cursorBlink: settings.terminalCursorBlink,
       fontSize: settings.terminalFontSize,
-      fontFamily: buildDesktopTerminalFontFamily(pluginFontFamilyWhenLoaded(effectiveFontFamily)),
+      fontFamily: buildDesktopTerminalFontFamily(
+        pluginFontFamilyWhenLoaded(effectiveFontFamily),
+        settings.terminalPersianFontFamily
+      ),
       fontWeight: weights.fontWeight,
       fontWeightBold: weights.fontWeightBold,
       lineHeight: terminalLineHeight,
@@ -219,7 +222,8 @@ export function TerminalSettingsPreview({
     )
     terminal.options.fontSize = settings.terminalFontSize
     terminal.options.fontFamily = buildDesktopTerminalFontFamily(
-      pluginFontFamilyWhenLoaded(effectiveFontFamily)
+      pluginFontFamilyWhenLoaded(effectiveFontFamily),
+      settings.terminalPersianFontFamily
     )
     terminal.options.fontWeight = weights.fontWeight
     terminal.options.fontWeightBold = weights.fontWeightBold
@@ -232,6 +236,7 @@ export function TerminalSettingsPreview({
     settings.terminalFontSize,
     settings.terminalFontWeightBold,
     effectiveFontFamily,
+    settings.terminalPersianFontFamily,
     fontLoadKey,
     settings.terminalFontWeight,
     terminalLineHeight,
