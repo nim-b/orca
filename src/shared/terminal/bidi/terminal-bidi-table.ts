@@ -5,6 +5,7 @@ import {
   BOX_FRAME,
   TABLE_BORDER,
   bidi,
+  isRtlProse,
   resolveLevels,
   type BidiDirection
 } from './terminal-bidi-engine'
@@ -69,7 +70,8 @@ function cellDirection(
   row: number,
   left: number,
   right: number,
-  word: number
+  word: number,
+  prose: boolean
 ): BidiDirection | undefined {
   let direction: BidiDirection | undefined
   for (let depth = 0; depth < LOOKBACK && row > 0; depth++, row--) {
@@ -78,7 +80,7 @@ function cellDirection(
     if (!above || above.width + 1 + word <= right - left - 3) {
       break
     }
-    direction = firstStrong(above.text) ?? direction
+    direction = (prose && isRtlProse(above.text) ? 'rtl' : firstStrong(above.text)) ?? direction
     word = above.word
   }
   return direction
@@ -124,14 +126,20 @@ export function tableRowLevels(
       continue
     }
     const bordered = bound > 0 && bound + 2 < bounds.length
+    // A box with one cell frames prose, so a leading Latin name must not turn it around.
+    const prose = mirror && bordered && bounds.length === 4
     let word = 0
     for (let index = start; index <= end && cells[index].text !== ' '; index++) {
       word += cells[index].width
     }
-    const direction = bordered
-      ? cellDirection(buffer, row, cells[from - 1].column, cells[to + 1].column, word)
+    const content = text.slice(cells[start].offset, offsetAfter(end))
+    let direction = bordered
+      ? cellDirection(buffer, row, cells[from - 1].column, cells[to + 1].column, word, prose)
       : undefined
-    if (direction !== 'rtl' && !BIDI_TEXT.test(text.slice(cells[start].offset, offsetAfter(end)))) {
+    if (prose && !direction && isRtlProse(content)) {
+      direction = 'rtl'
+    }
+    if (direction !== 'rtl' && !BIDI_TEXT.test(content)) {
       continue
     }
     const level = resolveLevels(text, cells[start].offset, offsetAfter(end), direction, levels)
