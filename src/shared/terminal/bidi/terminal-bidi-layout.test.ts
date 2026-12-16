@@ -283,6 +283,17 @@ describe('terminal BiDi tables', () => {
       ' └─────┴──────────────────┴──────────────────────┘'
     ])
   })
+
+  it('reads Persian prose in a single-cell box right-to-left when it starts with a Latin name', async () => {
+    const rows = await screen(
+      ['│ ERP تأیید کرد که این ثبت باید │', '│ Live متوقف شود.                │'],
+      34
+    )
+    expect(rows).toEqual([
+      '│ دیاب تبث نیا هک درک دییأت ERP │',
+      '│                .دوش فقوتم Live │'
+    ])
+  })
 })
 
 describe('terminal BiDi paragraphs wrapped by the application', () => {
