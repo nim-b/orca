@@ -151,7 +151,8 @@ export function applyTerminalAppearance(
     const metricOptions = {
       fontSize: paneSize ?? settings.terminalFontSize,
       fontFamily: buildDesktopTerminalFontFamily(
-        pluginFontFamilyWhenLoaded(settings.terminalFontFamily)
+        pluginFontFamilyWhenLoaded(settings.terminalFontFamily),
+        settings.terminalPersianFontFamily
       ),
       fontWeight: terminalFontWeights.fontWeight,
       fontWeightBold: terminalFontWeights.fontWeightBold,

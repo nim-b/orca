@@ -208,7 +208,10 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
         style={{
           background: theme?.background ?? '#23262b',
           color: foreground,
-          fontFamily: buildDesktopTerminalFontFamily(settings.terminalFontFamily)
+          fontFamily: buildDesktopTerminalFontFamily(
+            settings.terminalFontFamily,
+            settings.terminalPersianFontFamily
+          )
         }}
       >
         <div className="flex items-center gap-2.5">
