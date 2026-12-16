@@ -54,6 +54,10 @@ export function useDocumentAppearance(): void {
   usePluginAppThemeSync()
   useSplitDividerSetting()
   const appFontFamily = useAppStoreKey('settings', (settings) => settings?.appFontFamily)
+  const appPersianFontFamily = useAppStoreKey(
+    'settings',
+    (settings) => settings?.appPersianFontFamily
+  )
   const codeFontSmoothing = useAppStoreKey('settings', (settings) => settings?.codeFontSmoothing)
   const editorFontFamily = useAppStoreKey('settings', (settings) => settings?.editorFontFamily)
   usePluginIconThemeActivation(useAppStoreKey('settings', (settings) => settings?.pluginIconTheme))
@@ -168,9 +172,9 @@ export function useDocumentAppearance(): void {
   useEffect(() => {
     document.documentElement.style.setProperty(
       '--app-font-family',
-      buildAppFontFamily(appFontFamily)
+      buildAppFontFamily(appFontFamily, appPersianFontFamily)
     )
-  }, [appFontFamily])
+  }, [appFontFamily, appPersianFontFamily])
 
   useEffect(() => {
     applyMarkdownCodeFontFamily(editorFontFamily)

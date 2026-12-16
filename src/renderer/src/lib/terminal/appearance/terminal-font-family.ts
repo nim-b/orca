@@ -5,7 +5,7 @@ import {
 } from '../../../../../shared/terminal/appearance/terminal-fonts'
 
 // Must match the unicode-range @font-face names in main.css.
-function arabicTerminalFontFamily(family: string): string {
+export function arabicTerminalFontFamily(family: string): string {
   return `Orca ${family} Arabic`
 }
 

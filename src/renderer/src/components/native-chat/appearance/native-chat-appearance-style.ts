@@ -13,7 +13,8 @@ import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/app
 import { resolveConfiguredTerminalColors } from '../../../../../shared/terminal-themes/terminal-theme-selection'
 import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
-import { buildAppFontFamily } from '@/app-shell/appearance/app-font-family'
+import { buildAppFontFamily, withAppPersianFont } from '@/app-shell/appearance/app-font-family'
+import { NATIVE_CHAT_SYSTEM_FONT_FAMILY } from './native-chat-system-font-family'
 import { resolveEditorFontStack } from '../../../../../shared/editor/editor-typography'
 import { getSystemPrefersDark } from '@/lib/terminal/appearance/terminal-theme'
 import { isTerminalBackgroundLight } from '../../../../../shared/terminal-themes/terminal-title-contrast'
@@ -84,10 +85,6 @@ export function nativeChatColumnWidthBucket(width: number | null | undefined): n
     : null
 }
 
-/** The chat's own default face; a chosen chat or IDE font replaces it. */
-const NATIVE_CHAT_SYSTEM_FONT_FAMILY =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
-
 /** Labels, icons and spacing keep their 14px size at the 13px default; elsewhere they stay in 12–20. */
 function nativeChatUiFontSize(fontSize: number): number {
   return fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE ? 14 : Math.max(12, Math.min(20, fontSize))
@@ -132,6 +129,7 @@ export function selectNativeChatAppearanceSettings(
     pluginAppThemeDark: settings?.pluginAppThemeDark,
     pluginAppThemeLight: settings?.pluginAppThemeLight,
     appFontFamily: settings?.appFontFamily,
+    appPersianFontFamily: settings?.appPersianFontFamily,
     editorFontFamily: settings?.nativeChatAppearance?.matchTerminalInterface
       ? undefined
       : settings?.editorFontFamily,
@@ -258,6 +256,7 @@ export function nativeChatAppearanceStyle(
   const codeFont = appendWindowsCodeFallbacksBeforeMonospace(
     matching ? font : resolveEditorFontStack(settings)
   )
+  const persian = settings?.appPersianFontFamily
   const style: NativeChatAppearanceStyle = {
     '--chat-font-size': `${fontSize}px`,
     '--chat-ui-font-size': `${uiFontSize}px`,
@@ -275,9 +274,9 @@ export function nativeChatAppearanceStyle(
     '--chat-estimated-spacing-scale': uiFontSize / 14,
     '--chat-code-font-family': codeFont,
     ...(appearance.fontFamily
-      ? { '--chat-font-family': buildAppFontFamily(appearance.fontFamily) }
+      ? { '--chat-font-family': buildAppFontFamily(appearance.fontFamily, persian) }
       : usesNativeChatSystemFont(settings)
-        ? { '--chat-font-family': NATIVE_CHAT_SYSTEM_FONT_FAMILY }
+        ? { '--chat-font-family': withAppPersianFont(NATIVE_CHAT_SYSTEM_FONT_FAMILY, persian) }
         : {})
   }
   let light = settings?.theme === 'light' || (settings?.theme === 'system' && !systemPrefersDark)

@@ -32,6 +32,8 @@ Persian and other Arabic-script text, including Persian digits, use a bundled fa
 
 The bundled faces are from [Vazir Code v1.1.2](https://github.com/rastikerdar/vazir-code-font/releases/tag/v1.1.2), [Vazirmatn v33.003](https://github.com/rastikerdar/vazirmatn/releases/tag/v33.003), [Vazirmatn Soft v1.1.2](https://github.com/truthofmatthew/vazirmatn-soft/releases/tag/v1.1.2) and [Arad 2.5.1](https://github.com/MohamadDarvishi/Arad/releases/tag/2.5.1) (the for-terminal variable build). Their license files are in `resources/licenses/`.
 
+The interface has its own choice: **Settings → Appearance → Persian font** puts the same `Orca <family> Arabic` face ahead of the IDE font, in the main window, pop-outs and chat. **System default** (the default) adds none.
+
 ## Original failing case
 
 Compare experiment-off and experiment-on recreated sessions:

@@ -18,6 +18,7 @@ import {
   getThemeEntries,
   getThemeSlotSearchEntries
 } from './appearance-theme-slot-search'
+import { getAppPersianFontEntry } from './appearance-persian-font-search'
 
 export { getThemeEntries }
 
@@ -138,7 +139,8 @@ export const getTypographyEntries = createLocalizedCatalog((): SettingsSearchEnt
       ...translateSearchKeyword('auto.components.settings.appearance.search.36e006efc1', 'app'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.2f12e1aa3a', 'ui')
     ]
-  }
+  },
+  getAppPersianFontEntry()
 ])
 
 export const getFollowSymlinkedDirectoriesEntry = (
