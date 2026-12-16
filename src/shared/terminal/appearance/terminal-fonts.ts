@@ -1,4 +1,25 @@
-export const BUNDLED_TERMINAL_FONT_FAMILIES = ['Vazir Code', 'Vazirmatn'] as const
+export const BUNDLED_TERMINAL_FONT_FAMILIES = [
+  'Vazir Code',
+  'Vazirmatn',
+  'Vazirmatn Soft',
+  'Arad'
+] as const
+
+export type TerminalPersianFontFamily = (typeof BUNDLED_TERMINAL_FONT_FAMILIES)[number]
+
+export type TerminalPersianFontSettings = {
+  /** Bundled face for Arabic-script terminal text; unset means Vazir Code. */
+  terminalPersianFontFamily?: TerminalPersianFontFamily
+}
+
+export const DEFAULT_TERMINAL_PERSIAN_FONT_FAMILY: TerminalPersianFontFamily = 'Vazir Code'
+
+export function resolveTerminalPersianFontFamily(value: unknown): TerminalPersianFontFamily {
+  return (
+    BUNDLED_TERMINAL_FONT_FAMILIES.find((family) => family === value) ??
+    DEFAULT_TERMINAL_PERSIAN_FONT_FAMILY
+  )
+}
 
 export const DEFAULT_TERMINAL_FONT_WEIGHT = 500
 export const TERMINAL_FONT_WEIGHT_MIN = 100

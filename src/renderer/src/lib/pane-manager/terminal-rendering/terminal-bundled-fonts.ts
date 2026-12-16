@@ -1,13 +1,13 @@
 import { BUNDLED_SYMBOLS_FONT_FAMILY } from '../../../../../shared/styles/monospace-font-family'
 import { BUNDLED_TERMINAL_FONT_FAMILIES } from '../../../../../shared/terminal/appearance/terminal-fonts'
-import { BUNDLED_ARABIC_TERMINAL_FONT_FAMILY } from '@/lib/terminal/appearance/terminal-font-family'
+import { BUNDLED_ARABIC_TERMINAL_FONT_FAMILIES } from '@/lib/terminal/appearance/terminal-font-family'
 import { resetAndRefreshAllTerminalWebglAtlases } from '../pane-manager-registry'
 
 let watching = false
 
 const bundledFamilies = new Set<string>([
   BUNDLED_SYMBOLS_FONT_FAMILY,
-  BUNDLED_ARABIC_TERMINAL_FONT_FAMILY,
+  ...BUNDLED_ARABIC_TERMINAL_FONT_FAMILIES,
   ...BUNDLED_TERMINAL_FONT_FAMILIES
 ])
 

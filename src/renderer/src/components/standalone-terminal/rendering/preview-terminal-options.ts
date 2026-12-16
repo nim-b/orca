@@ -33,7 +33,8 @@ export function buildPreviewAppearanceOptions(
   return {
     fontSize: settings?.terminalFontSize ?? 14,
     fontFamily: buildDesktopTerminalFontFamily(
-      pluginFontFamilyWhenLoaded(settings?.terminalFontFamily ?? '')
+      pluginFontFamilyWhenLoaded(settings?.terminalFontFamily ?? ''),
+      settings?.terminalPersianFontFamily
     ),
     fontWeight: fontWeights.fontWeight,
     fontWeightBold: fontWeights.fontWeightBold,

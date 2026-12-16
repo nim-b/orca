@@ -25,7 +25,25 @@ const getTerminalTypographySearchEntryCatalog = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.terminal.search.englishFontFamilyDescription',
-      'Persian text always uses Vazir Code.'
+      'Used for Latin text and ASCII digits.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('auto.components.settings.terminal.search.f66a7cf715', 'terminal'),
+      ...translateSearchKeyword(
+        'auto.components.settings.terminal.search.103cdb862f',
+        'typography'
+      ),
+      ...translateSearchKeyword('auto.components.settings.terminal.search.b0bb76ae6b', 'font')
+    ]
+  },
+  {
+    title: translate(
+      'auto.components.settings.terminal.search.persianFontFamily',
+      'Persian font family'
+    ),
+    description: translate(
+      'auto.components.settings.terminal.search.persianFontFamilyDescription',
+      'Used for Persian and other Arabic-script text.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.terminal.search.f66a7cf715', 'terminal'),

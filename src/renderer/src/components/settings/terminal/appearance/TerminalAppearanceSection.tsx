@@ -2,7 +2,10 @@ import { Cat } from 'lucide-react'
 import { Fragment, useState, type ReactNode } from 'react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { TerminalThemeSlot } from '../../../../../../shared/terminal-themes/terminal-color-overrides'
-import { BUNDLED_TERMINAL_FONT_FAMILIES } from '../../../../../../shared/terminal/appearance/terminal-fonts'
+import {
+  BUNDLED_TERMINAL_FONT_FAMILIES,
+  resolveTerminalPersianFontFamily
+} from '../../../../../../shared/terminal/appearance/terminal-fonts'
 import {
   matchesSettingsSearch,
   normalizeSettingsSearchQuery,
@@ -26,6 +29,7 @@ import { getTerminalConfigImportSearchEntries } from '../configuration/terminal-
 import { getTerminalPaneAppearanceSearchEntries } from './terminal-pane-appearance-search'
 import { getTerminalWindowSearchEntries } from './terminal-window-search'
 import { Button } from '../../../ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../ui/select'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
 import { SettingsGroupSubsection } from '../../section-layout/SettingsGroup'
 import { FontAutocomplete } from '../../appearance/fonts/FontAutocomplete'
@@ -105,6 +109,7 @@ export function TerminalAppearanceSection({
   const lightThemeSearchEntries = getTerminalLightThemeSearchEntries()
   const terminalTypographyEntries = getTerminalTypographySearchEntries()
   const englishFontEntry = terminalTypographyEntries[1]
+  const persianFontEntry = terminalTypographyEntries[2]
   const configImportEntries = getTerminalConfigImportSearchEntries()
   const themeCatalogSearchEntries = [
     ...getTerminalThemeTargetSearchEntries(),
@@ -133,7 +138,7 @@ export function TerminalAppearanceSection({
     !isSearching || themeCatalogMatches || (!onServer && previewAdvancedMatches)
   const primaryTypographyMatches = matchesSettingsSearch(
     searchQuery,
-    terminalTypographyEntries.slice(0, 2)
+    terminalTypographyEntries.slice(0, 3)
   )
   const configImportMatches =
     showDesktopThemeImports && matchesSettingsSearch(searchQuery, configImportEntries)
@@ -254,6 +259,43 @@ export function TerminalAppearanceSection({
                   onChange={(value) => updateSettings({ terminalFontFamily: value })}
                   onPreviewFontFamily={setPreviewFontFamily}
                 />
+              }
+            />
+          </SearchableSetting>
+
+          <SearchableSetting
+            title={persianFontEntry.title}
+            description={persianFontEntry.description}
+            keywords={persianFontEntry.keywords}
+            forceVisible={forceVisiblePrimary}
+          >
+            <SettingsRow
+              label={persianFontEntry.title}
+              description={persianFontEntry.description}
+              control={
+                <Select
+                  value={resolveTerminalPersianFontFamily(settings.terminalPersianFontFamily)}
+                  onValueChange={(value) =>
+                    updateSettings({
+                      terminalPersianFontFamily: resolveTerminalPersianFontFamily(value)
+                    })
+                  }
+                >
+                  <SelectTrigger
+                    size="sm"
+                    className="min-w-[160px] max-w-full"
+                    aria-label={persianFontEntry.title}
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent position="popper" align="end">
+                    {BUNDLED_TERMINAL_FONT_FAMILIES.map((family) => (
+                      <SelectItem key={family} value={family}>
+                        {family}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               }
             />
           </SearchableSetting>

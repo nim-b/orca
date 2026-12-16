@@ -174,7 +174,8 @@ export function createTerminalPaneManagerOptions(
         ...buildTerminalKeyboardProtocolOptions(ptyBackendContext),
         fontSize: currentSettings?.terminalFontSize ?? 14,
         fontFamily: buildDesktopTerminalFontFamily(
-          pluginFontFamilyWhenLoaded(currentSettings?.terminalFontFamily ?? '')
+          pluginFontFamilyWhenLoaded(currentSettings?.terminalFontFamily ?? ''),
+          currentSettings?.terminalPersianFontFamily
         ),
         fontWeight: terminalFontWeights.fontWeight,
         fontWeightBold: terminalFontWeights.fontWeightBold,
