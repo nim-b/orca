@@ -28,6 +28,7 @@ import type { PluginSystemSettings } from '../plugins/plugin-system-settings'
 import type { TerminalBoldBrightSettings } from '../terminal/appearance/terminal-bold-bright-settings'
 import type { TerminalScrollSettings } from '../terminal/appearance/terminal-scroll-settings'
 import type { TerminalDividerSettings } from '../terminal/appearance/terminal-divider-settings'
+import type { AppPersianFontSettings } from '../app-lifecycle/appearance/app-font-family'
 import type { TerminalPersianFontSettings } from '../terminal/appearance/terminal-fonts'
 import type { TerminalPredictiveEchoGlobalSettings } from '../terminal/predictive-echo/settings'
 import type { WorktreeDeletionPreferences } from '../worktree/removal/worktree-deletion-preferences'
@@ -79,6 +80,7 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   UncHostGlobalSettings &
   TerminalDividerSettings &
   TerminalPersianFontSettings &
+  AppPersianFontSettings &
   TerminalPredictiveEchoGlobalSettings &
   GeminiUsageSettings &
   UpdateGlobalSettings &

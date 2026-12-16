@@ -34,7 +34,7 @@ setReactCommitCascadeRendererSurface('dashboard-popout')
 function applyPopoutFonts(settings: GlobalSettings | null): void {
   document.documentElement.style.setProperty(
     '--app-font-family',
-    buildAppFontFamily(settings?.appFontFamily)
+    buildAppFontFamily(settings?.appFontFamily, settings?.appPersianFontFamily)
   )
   applyCodeFontSmoothing(settings?.codeFontSmoothing)
 }

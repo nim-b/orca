@@ -11,6 +11,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutHintList } from './AppearanceShortcutHintList'
 import { AppFontFamilyControl } from './fonts/AppFontFamilyControl'
+import { AppPersianFontFamilyControl } from './fonts/AppPersianFontFamilyControl'
 import { SettingsRow, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import {
   APPEARANCE_EDITOR_THEME_SETTING_ID,
@@ -104,7 +105,7 @@ export function AppearanceInterfaceSection({
   const pluginIconThemeEntry = getPluginIconThemeSearchEntry()
   const themeLabel = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
   const titlebarEntry = getTitlebarEntries()[0]
-  const typographyEntry = getTypographyEntries()[0]
+  const [typographyEntry, persianFontEntry] = getTypographyEntries()
   const zoomEntry = getZoomEntries()[0]
   const reduceVisualEffectsEntry = getReduceVisualEffectsEntries()[0]
   const advancedEntries = [
@@ -280,6 +281,25 @@ export function AppearanceInterfaceSection({
               suggestions={fontSuggestions}
               updateSettings={updateSettings}
               onRequestSuggestions={onRequestFontSuggestions}
+            />
+          }
+        />
+      </SearchableSetting>
+
+      <SearchableSetting
+        title={persianFontEntry.title}
+        description={persianFontEntry.description}
+        keywords={persianFontEntry.keywords}
+        forceVisible={forceVisiblePrimary}
+      >
+        <SettingsRow
+          label={persianFontEntry.title}
+          description={persianFontEntry.description}
+          control={
+            <AppPersianFontFamilyControl
+              value={settings.appPersianFontFamily}
+              label={persianFontEntry.title}
+              updateSettings={updateSettings}
             />
           }
         />
