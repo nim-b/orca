@@ -58,7 +58,7 @@ If changing code around `git`, `gh`, source-control, or review behavior read [`d
 
 ## Bidirectional text
 
-- Keep terminal output and selections in logical order. Keep synchronized output frozen during selection redraws. Paint every text fragment at its owning cell's column, including split and wide glyphs. Check wide-cell edits, scrollback trimming and writes while detached. Load fallback fonts before measuring glyphs in drag tests. Keep desktop and mobile on the same xterm fork tarball. See [BiDi invariants](docs/reference/experimental-terminal-bidi.md).
+- Keep terminal output and selections in logical order. Keep synchronized output frozen during selection redraws. Keep TUI dividers and scrollbars in their written columns. Distinguish vertical controls from horizontal block graphics. Paint every text fragment at its owning cell's column, including split and wide glyphs. Check wide-cell edits, scrollback trimming and writes while detached. Load fallback fonts before measuring glyphs in drag tests. Keep desktop and mobile on the same xterm fork tarball. See [BiDi invariants](docs/reference/experimental-terminal-bidi.md).
 
 ## Maintaining the BiDi fork
 

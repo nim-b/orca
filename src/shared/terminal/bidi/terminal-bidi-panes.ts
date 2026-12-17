@@ -5,7 +5,8 @@ import { resolveProse } from './terminal-bidi-prose'
 import { visualRuns } from './terminal-bidi-runs'
 import { tableRowLevels } from './terminal-bidi-table'
 
-const DIVIDER = /^[│┃║▏▕]$/
+const VERTICAL = /^[│┃║╎╏┆┇┊┋▏▕]$/
+const BLOCK = /^[\u2580-\u259f]$/
 const BLANK = /^ *$/
 // Colour changes can be highlights. A box-drawing divider needs less corroboration.
 const PANE_ROWS = 4
@@ -52,11 +53,18 @@ export function paneSplits(buffer: IBuffer, row: number, cols: number): number[]
     }
   }
   const splits = new Set(seams)
+  const isDivider = (line: number, column: number, value = chars(line, column)): boolean => {
+    // A scrollbar can change shade or fill between rows. Horizontal block runs are graphics.
+    if (BLOCK.test(value)) {
+      return !BLOCK.test(chars(line, column - 1)) && !BLOCK.test(chars(line, column + 1))
+    }
+    return VERTICAL.test(value) || value === '|'
+  }
   const isDividerNear = (column: number, step: number, needsLeftText: boolean): boolean => {
     for (let offset = 1; offset <= DIVIDER_LOOKAROUND; offset++) {
       const line = row + offset * step
       if (
-        DIVIDER.test(chars(line, column)) &&
+        isDivider(line, column) &&
         (!needsLeftText || buffer.getLine(line)?.translateToString(true, 0, column).trim())
       ) {
         return true
@@ -75,13 +83,13 @@ export function paneSplits(buffer: IBuffer, row: number, cols: number): number[]
     for (let column = from; column < to; column++) {
       const value = chars(row, column)
       borders += TABLE_BORDER.test(value) ? 1 : 0
-      if (column === from || column === to - 1) {
+      if (column === from) {
         continue
       }
-      if (DIVIDER.test(value)) {
+      if (isDivider(row, column, value)) {
         const padded = column > first + 1 && !hasText(column - 1) && !hasText(column - 2)
         if (
-          padded ||
+          (padded && (VERTICAL.test(value) || (column === to - 1 && BLOCK.test(value)))) ||
           isDividerNear(column, -1, column <= first) ||
           isDividerNear(column, 1, column <= first)
         ) {
@@ -95,7 +103,7 @@ export function paneSplits(buffer: IBuffer, row: number, cols: number): number[]
         splits.add(column).add(column + 1)
       }
       if (!bars.length) {
-        for (let column = from + 1; column < to - 1; column++) {
+        for (let column = from + 1; column < to; column++) {
           if (
             BLANK.test(chars(row, column)) &&
             isDividerNear(column, -1, true) &&

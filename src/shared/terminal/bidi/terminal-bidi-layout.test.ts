@@ -498,6 +498,32 @@ describe('terminal BiDi panes', () => {
     expect(visual(project(term, 1)[0], 20)).toBe('         ایند │ مالس')
   })
 
+  it('keeps a changing scrollbar in the last column beside RTL text', async () => {
+    const term = terminal(20)
+    const bars = ['┊', '▀', '█', '▒', '│', '|']
+    await write(
+      term,
+      bars
+        .map((bar, row) => (row === 2 ? '✓ Privacy / حریم من' : 'مقادیر کنار فیلدها.') + bar)
+        .join('\r\n')
+    )
+    for (const align of [true, false]) {
+      for (const [row, text] of bars.entries()) {
+        expect(paintedRuns(project(term, row, align)[0])).toContainEqual({
+          text,
+          left: 19,
+          right: 20
+        })
+      }
+    }
+  })
+
+  it('keeps repeated horizontal block graphics inside RTL prose', async () => {
+    const term = terminal(16)
+    await write(term, 'سلام  ██▓░▏\r\n'.repeat(3))
+    expect(visual(project(term, 1)[0], 16)).toBe('     ▏░▓██  مالس')
+  })
+
   it('keeps three same-background rows contained across a divider gap and redraw after resize', async () => {
     const term = terminal(34, 5)
     await write(term, '\x1b[?1049h')
