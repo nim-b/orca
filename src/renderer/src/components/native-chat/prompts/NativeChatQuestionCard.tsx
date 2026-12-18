@@ -360,6 +360,7 @@ export function NativeChatQuestionCard({
                         label={opt.label}
                         description={opt.description}
                         preview={opt.preview}
+                        question={q}
                         selected={(selections[index] ?? []).includes(i)}
                         disabled={isSubmitting}
                         onSelect={() => pickOption(i)}

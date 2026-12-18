@@ -3,10 +3,22 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatQuestionText } from './NativeChatQuestionText'
 import { nativeChatQuestionOptionLabel } from '../../../../../shared/native-chat/input/questions/native-chat-question-option-label'
+import {
+  chatLineTurnDirection,
+  detectChatProseDirection
+} from '../../../../../shared/text/markdown-prose-direction'
+import type { AskPrompt } from '../../../../../shared/native-chat/input/questions/native-chat-ask-types'
+import type { TextDirection } from '../../../../../shared/text/first-strong-text-direction'
 
 // Stable, so it runs when the preview opens rather than on every render; the option list is height-capped.
 function revealPreview(element: HTMLDivElement | null): void {
   element?.scrollIntoView?.({ block: 'nearest' })
+}
+
+/** One direction for the whole list, so a row that opens with a Latin word keeps the others' edge. */
+function optionsDirection(question: AskPrompt['questions'][number]): TextDirection | undefined {
+  const text = question.options.map((opt) => `${opt.label} ${opt.description ?? ''}`).join('\n')
+  return detectChatProseDirection(text) ?? detectChatProseDirection(question.question)
 }
 
 export function NativeChatQuestionOption({
@@ -14,6 +26,7 @@ export function NativeChatQuestionOption({
   label,
   description,
   preview,
+  question,
   selected,
   disabled,
   onSelect,
@@ -24,6 +37,8 @@ export function NativeChatQuestionOption({
   description?: string
   /** Markdown shown under the row while it is selected. */
   preview?: string
+  /** The question this row answers: its options share one direction, so every badge sits on the same edge. */
+  question: AskPrompt['questions'][number]
   selected: boolean
   disabled: boolean
   onSelect: () => void
@@ -32,11 +47,16 @@ export function NativeChatQuestionOption({
 }): React.JSX.Element {
   const t = useTranslate()
   const { shown, recommended } = nativeChatQuestionOptionLabel(label)
+  const dir = optionsDirection(question)
+  // A row reading against the list keeps its own order but stays on the list's text edge.
+  const labelDir = chatLineTurnDirection(shown, dir)
+  const descriptionDir = description ? chatLineTurnDirection(description, dir) : undefined
   return (
     // The tile wraps the row and its preview, so the preview reads as part of the picked option.
     // One root whether or not the preview shows, so selecting never remounts the focused row.
     // Focus is an outline outside the tile and picked is a ring inside it, so a focused row never reads as picked.
     <div
+      dir={dir}
       className={cn(
         'rounded-[10px] outline-offset-2 outline-foreground/45 transition-colors has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-solid',
         selected
@@ -67,7 +87,7 @@ export function NativeChatQuestionOption({
         }}
         data-native-chat-question-option
         aria-pressed={selected}
-        className="flex w-full items-start gap-2.5 rounded-[10px] px-3 py-2.5 text-left focus-visible:outline-none disabled:pointer-events-none"
+        className="flex w-full items-start gap-2.5 rounded-[10px] px-3 py-2.5 text-start focus-visible:outline-none disabled:pointer-events-none"
       >
         <span
           className={cn(
@@ -79,22 +99,31 @@ export function NativeChatQuestionOption({
         >
           {selected ? <Check className="size-3.5" strokeWidth={3} /> : badge}
         </span>
-        <span className="min-w-0">
-          <span className="block break-words text-sm font-medium">
+        <span className="min-w-0 flex-1">
+          <span
+            dir={labelDir}
+            className={cn('block break-words text-sm font-medium', labelDir && 'text-end')}
+          >
             {recommended ? <span className="sr-only">{label}</span> : null}
             <span aria-hidden={recommended || undefined}>{shown}</span>
             {recommended ? (
               <span
                 aria-hidden
                 data-native-chat-question-recommended
-                className="ml-1.5 inline-block rounded-full bg-status-success/16 px-1.5 align-[1px] text-2xs leading-4 font-semibold whitespace-nowrap text-status-success"
+                className="ms-1.5 inline-block rounded-full bg-status-success/16 px-1.5 align-[1px] text-2xs leading-4 font-semibold whitespace-nowrap text-status-success"
               >
                 {t('components.native-chat.question.recommended', 'Recommended')}
               </span>
             ) : null}
           </span>
           {description ? (
-            <span className="mt-px block whitespace-pre-wrap break-words text-[length:calc(var(--text-sm)*13/14)] leading-snug text-muted-foreground">
+            <span
+              dir={descriptionDir}
+              className={cn(
+                'mt-px block whitespace-pre-wrap break-words text-[length:calc(var(--text-sm)*13/14)] leading-snug text-muted-foreground',
+                descriptionDir && 'text-end'
+              )}
+            >
               {description}
             </span>
           ) : null}
@@ -104,7 +133,15 @@ export function NativeChatQuestionOption({
       {preview && selected ? (
         <div
           ref={revealPreview}
-          className="-mt-2 mr-3 mb-2.5 ml-[calc(var(--spacing)*11)] max-h-56 overflow-auto rounded-md bg-chat-code-surface px-2.5 py-2 text-chat-foreground scrollbar-sleek"
+          // Mockups are drawn left to right; prose paragraphs inside still set their own direction.
+          dir="ltr"
+          className={cn(
+            '-mt-2 mb-2.5 max-h-56 overflow-auto rounded-md bg-chat-code-surface px-2.5 py-2 text-chat-foreground scrollbar-sleek',
+            // Physical margins: its own left-to-right direction would turn logical ones around.
+            dir === 'rtl'
+              ? 'mr-[calc(var(--spacing)*11)] ml-3'
+              : 'mr-3 ml-[calc(var(--spacing)*11)]'
+          )}
         >
           {/* Agents also send unfenced ASCII mockups: paragraphs keep their spaces and line breaks,
               and the newline already breaks the line, so the pipeline's <br> is dropped. */}
