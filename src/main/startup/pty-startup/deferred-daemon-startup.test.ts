@@ -92,6 +92,8 @@ describe('deferred desktop daemon startup and lazy single-flight initialization'
 
   beforeEach(async () => {
     userDataDir = await mkdtemp(join(os.tmpdir(), 'orca-deferred-daemon-'))
+    // Without it the Codex pane registry is read from the developer's own Orca profile.
+    vi.stubEnv('ORCA_USER_DATA_PATH', userDataDir)
     setAppEnvironment({
       isPackaged: () => false,
       getPath: () => userDataDir,
@@ -117,6 +119,7 @@ describe('deferred desktop daemon startup and lazy single-flight initialization'
       liveServer = null
     }
     vi.restoreAllMocks()
+    vi.unstubAllEnvs()
     await rm(userDataDir, { recursive: true, force: true })
   })
 
